@@ -1,0 +1,64 @@
+/* How it works. Lane colours: you = white, SchoolLink = blue, the district = mid sky. */
+.how{background:var(--sky);padding-bottom:0}
+.how .how-head{display:grid;max-width:1680px;gap:20px;margin-bottom:clamp(36px,5vw,64px)}
+.how .how-head h2{max-width:17ch}
+
+.how .how-you{background:var(--white);color:var(--ink)}
+.how .how-us{background:var(--blue);color:var(--white)}
+.how .how-district{background:var(--sky-mid);color:var(--ink)}
+/* no floor patch under the chair here: it stands on the road */
+.how .how-chair{--chair-floor:transparent}
+.how .how-num{display:grid;place-items:center;width:48px;height:48px;border:3px solid var(--ink);border-radius:50%;background:var(--yellow);color:var(--ink);font:800 24px/1 var(--display)}
+.how .how-text h3+p{margin-top:8px}
+.how .how-text p{font-size:16.5px;line-height:1.42}
+
+/* Phones and tablets: one straight road down the left, each stop coloured by lane */
+@media (max-width:1199.98px){
+  .how .how-lanes,.how .how-road{display:none}
+  .how .how-step{position:relative}
+  .how .how-text{padding:30px var(--gut) 34px calc(var(--gut) + 72px)}
+  .how .how-text>*{max-width:46ch}
+  .how .how-num{position:absolute;z-index:1;left:var(--gut);top:30px}
+  .how .how-step::before{content:"";position:absolute;left:calc(var(--gut) + 17px);top:0;bottom:0;width:14px;background:var(--yellow);border:solid var(--ink);border-width:0 3px}
+  .how .how-step-1::before{top:50px}
+  .how .how-step-6::before{bottom:auto;height:44px;border-bottom-width:3px;border-radius:0 0 7px 7px}
+  .how .how-text .how-who{margin-bottom:4px;font-weight:650}
+  .how .how-text h3{font-size:25px}
+  .how .how-help{padding-block:22px 26px}
+  .how .how-chair{width:112px;margin:-22px 0 0 calc(var(--gut) + 60px);padding-bottom:16px}
+}
+
+/* Wide screens: three full-width lanes with the road weaving through them.
+   Lane height and column widths match the road's viewBox (1344 x 840). */
+@media (min-width:1200px){
+  .how{--lane:324px;--stop:calc(var(--lane)*85/280)} /* --stop: how far down a lane the road runs */
+  .how .how-head{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:end}
+  .how .how-map{position:relative}
+  .how .how-lane{height:var(--lane)}
+  .how .how-lane span{display:block;max-width:1680px;margin-inline:auto;padding:18px var(--gut);font:800 25px/1.2 var(--display);letter-spacing:-.02em}
+  .how .how-lane-you{background:var(--white)}
+  .how .how-lane-us{background:var(--blue);color:var(--white)}
+  .how .how-lane-district{background:var(--sky-mid)}
+  .how .how-route{position:absolute;inset:0;max-width:1680px;margin-inline:auto;padding-inline:var(--gut)}
+  .how .how-steps{position:relative;display:grid;height:100%;grid-template:repeat(3,var(--lane))/200fr 240fr 240fr 220fr 220fr 224fr}
+  .how .how-road{position:absolute;left:var(--gut);top:0;width:calc(100% - 2*var(--gut));height:100%}
+  .how .how-road path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
+  .how .how-road-edge{stroke:var(--ink);stroke-width:18px}
+  .how .how-road-fill{stroke:var(--yellow);stroke-width:12px}
+
+  .how .how-step{position:relative;min-width:0;background:none;padding:calc(var(--stop) - 24px) 40px 0 0}
+  .how .how-text{background:none;padding-top:14px}
+  .how .how-text h3{font-size:22px}
+  .how .how-who{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .how .how-step-1{grid-area:1/1}
+  .how .how-step-2{grid-area:2/2}
+  .how .how-step-3{grid-area:1/3/3/4}
+  .how .how-step-3 .how-help{position:absolute;top:var(--lane);left:0;right:40px;padding-top:calc(var(--stop) + 38px)}
+  .how .how-step-4{grid-area:2/4}
+  .how .how-step-5{grid-area:3/5/4/7;padding-right:calc(50% + 4px)}
+  .how .how-step-6{grid-area:2/6;padding:calc(var(--stop) - 24px) 0 0}
+  .how .how-chair{position:absolute;right:4%;top:calc(var(--stop) - 147px);width:140px}
+}
+@media (min-width:1400px){
+  .how{--lane:280px}
+}

@@ -1,0 +1,49 @@
+/* Need: 43 empty chairs, one per posting. --c is the width of one chair's place on the floor. */
+.need{--c:calc((100vw - 2*var(--gut))/6.7);overflow:clip}
+.need .need-defs{position:absolute}
+
+.need .need-wrap{max-width:1680px}
+.need .need-head{display:grid;gap:24px}
+.need .need-head h2{max-width:16ch}
+
+.need .need-floor{display:grid;gap:44px;margin-block:48px 40px;padding-inline:var(--gut)}
+.need .need-chairs{display:grid;grid-template-columns:repeat(13,calc(var(--c)/2));row-gap:calc(var(--c)*-.2)}
+.need .need-chair{grid-column:span 2;width:122%;max-width:none;margin-left:-11%;aspect-ratio:120/140;transition:transform .25s cubic-bezier(.3,1.6,.6,1)}
+.need .need-chair:nth-child(7){grid-column:2/span 2} /* second row sits between the chairs in front */
+
+.need .need-label{display:flex;gap:14px;align-items:flex-start;margin-top:12px;padding-top:12px;border-top:3px solid var(--blue)}
+.need .need-count{min-width:1.1ch;font:800 52px/.86 var(--display);letter-spacing:-.04em}
+.need h3{font-size:21px}
+.need .need-label div p{margin-top:4px;font-size:16px;line-height:1.4}
+
+@media (min-width:600px) and (max-width:899.98px){
+  .need{--c:calc((100vw - 2*var(--gut))/12.2)}
+  .need .need-chairs{grid-template-columns:repeat(24,calc(var(--c)/2))}
+  .need .need-chair:nth-child(7){grid-column:span 2}
+}
+@media (min-width:900px){
+  .need{--c:calc((min(100vw,1680px) - 2*var(--gut))/14.6)}
+  .need .need-head{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:end}
+  .need .need-floor{
+    display:flex;flex-wrap:wrap;justify-content:space-between;gap:56px 0;
+    max-width:1680px;margin:64px auto 48px;
+  }
+  .need .need-group{width:calc(var(--c)*(var(--cols) + .5))}
+  .need .need-chairs{grid-template-columns:repeat(calc(var(--cols)*2 + 1),calc(var(--c)/2))}
+  .need .need-chair:nth-child(7){grid-column:span 2}
+  .need .need-group-1{--cols:7}
+  .need .need-group-2,.need .need-group-3{--cols:5}
+  .need .need-group-4{--cols:4}
+  .need .need-group-5{--cols:3}
+  .need .need-group-1 .need-chair:nth-child(8),
+  .need .need-group-2 .need-chair:nth-child(6),
+  .need .need-group-3 .need-chair:nth-child(6),
+  .need .need-group-4 .need-chair:nth-child(5),
+  .need .need-group-5 .need-chair:nth-child(4){grid-column:2/span 2}
+  .need .need-count{font-size:clamp(52px,5vw,76px)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .need .need-group:hover .need-chair{transform:translateY(-8px)}
+  .need .need-group:hover .need-chair:nth-child(even){transition-delay:.05s}
+  .need .need-group:hover .need-chair:nth-child(3n){transition-delay:.09s}
+}

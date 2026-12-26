@@ -1,0 +1,41 @@
+/* Closing artwork: 43 chairs settle into a classroom as you scroll.
+   Without JS or WebGL this is one viewport with the final frame as a still. */
+.finale{position:relative;background:var(--blue-deep)}
+.finale-stage{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
+.finale-still,.finale-canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;max-width:none}
+.finale-still{object-fit:cover;object-position:62% 100%}
+.finale-canvas{display:none}
+
+.finale.has-scene .finale-still{display:none}
+.finale.has-scene .finale-canvas{display:block}
+.finale.is-tall{height:220svh}
+.finale.is-tall .finale-stage{position:sticky;top:0;height:100svh}
+
+.finale-text{padding-top:clamp(76px,11svh,120px);padding-bottom:32px;pointer-events:none}
+.finale-title,.finale-more{width:fit-content}
+.finale-title{font-size:clamp(56px,min(12.6vw,21svh),180px);line-height:.88;letter-spacing:-.045em;margin-left:-.04em}
+.finale-more{margin-top:clamp(16px,3.4svh,34px);max-width:540px}
+.finale-lede{font-size:clamp(18px,1.6vw,22px);line-height:1.4;max-width:34ch}
+.finale-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:clamp(16px,2.6svh,26px)}
+.finale-actions .btn{pointer-events:auto}
+.finale-actions .btn.line{background:var(--blue-deep)}
+.finale-actions .btn.line:hover{background:var(--blue)}
+.finale-note{margin-top:clamp(12px,1.9svh,18px);font-size:14.5px;line-height:1.45}
+
+@media (max-width:699px){
+  .finale-title{font-size:clamp(56px,min(25vw,13.5svh),140px)}
+  .finale-actions{flex-direction:column;gap:10px}
+  .finale-note{max-width:38ch}
+  .finale-still{top:auto;height:70%;object-position:69% 100%}
+}
+@media (max-width:699px) and (max-height:720px){
+  .finale-text{padding-top:68px}
+  .finale-title{font-size:clamp(52px,min(16.5vw,13svh),80px)}
+  .finale-note{margin-top:10px}
+}
+@media (min-width:560px) and (max-height:519px){
+  .finale-text{padding-top:max(20px,9svh);padding-bottom:20px}
+  .finale-title{font-size:clamp(48px,17svh,84px)}
+  .finale-more{margin-top:12px}
+  .finale-actions{flex-direction:row;margin-top:14px}
+}
