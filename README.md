@@ -6,10 +6,13 @@ A static site with no build step. Open it through any web server, for example:
 
 Then visit http://localhost:8000.
 
-## Before launch
+## Going live
 
-- Put the SchoolLink email address in `data-contact-email` at the top of `index.html`. Until then the district form only lets people copy their message.
-- Make the `og:image` link in `index.html` a full `https://` address once there is a domain.
+The site is set up for Cloudflare Workers static assets (`wrangler.jsonc`). The web address, `robots.txt`, the sitemap and the full `https://` preview links are added once there is a domain.
+
+Still to decide: the contact email. Put it in `data-contact-email` at the top of `index.html`. Until then the district form only lets people copy their message.
+
+`_headers` sets caching and security headers, `.assetsignore` lists files that must not be uploaded, and `404.html` is the page for a wrong address.
 
 ## Where things are
 
