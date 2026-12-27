@@ -7,5 +7,6 @@
 !/assets/
 !/css/
 !/js/
+!/classroom-aide-jobs/
 .*
 *.map

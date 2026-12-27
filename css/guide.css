@@ -1,0 +1,18 @@
+/* The classroom aide job guide: a plain reading page with no scripts */
+.guide-top .wrap{display:flex;align-items:center;min-height:72px}
+.guide-top .btn{min-height:46px;padding:9px 20px}
+.guide{padding-block:clamp(32px,6vw,88px) var(--band)}
+.guide>*{max-width:68ch}
+.guide h1{max-width:16ch;font-size:clamp(40px,6.4vw,92px);letter-spacing:-.04em;margin-bottom:28px}
+.guide h2{max-width:22ch;font-size:clamp(28px,3.4vw,44px);line-height:1.04;margin:clamp(48px,6vw,80px) 0 16px}
+.guide h3{margin:28px 0 8px}
+.guide p+p,.guide ul+p,.guide ul,.guide ol,.guide-table+.note{margin-top:16px}
+.guide ul,.guide ol{display:grid;gap:10px;padding-left:1.3em}
+.guide ul{list-style:disc}
+.guide ol{list-style:decimal}
+.guide-table{max-width:900px;margin-top:20px;overflow-x:auto}
+.guide table{width:100%;min-width:560px;border-collapse:collapse;text-align:left}
+.guide th,.guide td{padding:14px 20px 14px 0;border-bottom:1px solid var(--ink);vertical-align:top}
+.guide thead th{border-bottom-width:3px}
+.guide-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.guide-actions .btn{color:var(--white)}
