@@ -79,7 +79,7 @@ function flight(i) {
 }
 
 const FINAL = {
-  wide: { azimuth: -7, elevation: 21, fov: 27, x: 0.17, y: -0.75, min: 13.8, max: 17.5 },
+  wide: { azimuth: -7, elevation: 21, fov: 27, x: 0.17, y: -0.75, min: 13.8, max: 24 },
   tall: { azimuth: -5, elevation: 25, fov: 27, x: -0.1, y: -0.84, min: 15, max: 34 },
   short: { azimuth: -7, elevation: 21, fov: 27, x: 0.5, y: -0.72, min: 15, max: 26 },   // phones on their side
 };
@@ -255,12 +255,18 @@ function buildScene(THREE, RoundedBoxGeometry, canvas, small) {
   const onPicture = (v) => { v.project(camera); return { x: (v.x + 1) * W / 2, y: (1 - v.y) * H / 2 }; };
 
   // Step back until no seated chair touches the words; on shallow stages, look from lower down.
+  // The whole class also has to fit the width, so all 43 can be counted: centred on upright screens, else against the right edge.
   function findRest() {
     const f = FINAL[kind === 'wide' && H < 520 ? 'short' : kind];
     let view = null;
     for (const lower of [0, 4, 8, 12]) {
       for (let distance = f.min; distance <= f.max; distance += 0.4) {
         view = { ...f, distance, elevation: f.elevation - lower, target: V(0, 0, 0) };
+        aim(view);
+        const xs = homes.flatMap((h) => [-0.4, 0.4].map((dx) => onPicture(V(h.x + dx, 0.5, h.z)).x));
+        const left = Math.min(...xs), right = Math.max(...xs);
+        if (right - left > W - 24) continue;
+        view.x += (kind === 'tall' ? W - left - right : 2 * Math.min(0, W - 12 - right)) / W;
         aim(view);
         const clear = homes.every((h) => [[-0.35, 0.95], [0.35, 0.95], [-0.35, 0], [0.35, 0]].every(([dx, y]) => {
           const s = onPicture(V(h.x + dx, y, h.z));
