@@ -17,6 +17,7 @@ Still to decide: the contact email. Put it in `data-contact-email` at the top of
 ## Where things are
 
 - `index.html`: every word on the page
+- `classroom-aide-jobs/index.html`: the guide to local aide jobs, written so search engines and AI tools can quote it. It has facts with dates, so recheck the postings, pay and "Checked" date every few months. Styled by `css/guide.css`
 - `js/world.js`: the 3D canvas behind the whole page, and the opening where the board is built
 - `js/friends.js`: the three characters. Backpack is the student, Chair is SchoolLink and the open job, Clipboard is the district
 - `js/props.js`: their scenes (scoreboard, clock, planet, bus, seesaw, question mark). A scene appears wherever the page has `data-slot="its name"`
