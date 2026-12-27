@@ -1,7 +1,11 @@
-.git
-.gitignore
-.assetsignore
-.wrangler
-node_modules
-README.md
-wrangler.jsonc
+# Only the files listed with "!" are uploaded. A new page at the top level needs its own line here.
+/*
+!/index.html
+!/404.html
+!/robots.txt
+!/sitemap.xml
+!/assets/
+!/css/
+!/js/
+.*
+*.map

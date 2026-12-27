@@ -25,8 +25,7 @@
 <link rel="stylesheet" href="css/how.css">
 <link rel="stylesheet" href="css/districts.css">
 <link rel="stylesheet" href="css/finale.css">
-<script>document.documentElement.classList.add('js')</script>
-<script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+<script src="js/start.js"></script>
 <script type="module" src="js/flow.js"></script>
 <script type="module" src="js/site.js"></script>
 <script type="module" src="js/world.js"></script>
@@ -36,13 +35,14 @@
 <script type="module" src="js/finale.js"></script>
 </head>
 <body>
-<a class="skip" href="#day">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 <canvas id="world" aria-hidden="true"></canvas>
 <div class="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#top"><svg viewBox="0 0 60 70" aria-hidden="true" focusable="false"><path class="logo-legs" d="M18 26v14M42 26v14M16 46l-5 19M44 46l5 19" fill="none" stroke-width="5" stroke-linecap="round"/><rect x="9" y="5" width="42" height="24" rx="6" fill="#ffc93c"/><rect x="7" y="38" width="46" height="10" rx="5" fill="#ffc93c"/></svg> SchoolLink</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="top-links">Menu</button>
     <nav class="top-links" id="top-links" aria-label="Main">
       <a href="#students">For students</a>
       <a href="#how">How it works</a>
@@ -51,7 +51,6 @@
       <a href="#questions">Questions</a>
     </nav>
     <a class="btn yellow" href="https://docs.google.com/forms/d/e/1FAIpQLSe8dDav5uXEb0Ac6SUZpH6BnjQTa450ojxPFVRe2us-tpG50Q/viewform">Sign up</a>
-    <button class="menu" type="button" aria-expanded="false" aria-controls="top-links">Menu</button>
   </div>
 </header>
 
@@ -96,7 +95,7 @@
   <div class="wrap">
     <div class="day-text">
       <h2 id="day-title">This is a day as an aide.</h2>
-      <p class="lede">Drag the clock, or play the whole day. The aide is the one in yellow.</p>
+      <p class="lede"><span class="needs-3d">Drag the clock, or play the whole day. </span>The aide is the one in yellow.</p>
     </div>
 <div class="classroom" data-classroom>
   <div class="classroom-stage">
@@ -563,7 +562,7 @@
     <div class="request" id="request">
       <div class="request-intro">
         <h3 class="part-title">Tell us about an opening</h3>
-        <p class="lede">Fill this in and we will put it into a short message you can copy into an email.</p>
+        <p class="lede needs-js">Fill this in and we will put it into a short message you can copy into an email.</p>
       </div>
 
       <div class="request-panel">
@@ -722,9 +721,12 @@
   <div class="wrap">
     <h2 id="privacy-title">Privacy, in plain words</h2>
     <div class="privacy-body">
-      <div><h3>This website</h3><p>It has no ads, no tracking and no cookies. The week checker and the district form keep what you type in your own browser tab until you close it. They don’t send it to us.</p></div>
-      <div><h3>The student sign-up form</h3><p>It runs on Google Forms, so Google handles your answers under its own privacy policy. We use them to contact you, check what you need for aide jobs, and match you with openings.</p></div>
-      <div><h3>Who sees your information</h3><p>We share your details with a district only after you agree, for a specific opening. We don’t sell them.</p></div>
+      <div><h3>This website</h3><p>It has no ads, no tracking and no cookies. We don’t follow you to other sites, and we don’t let other companies track you here, so a Do Not Track setting changes nothing. The week checker and the district form save what you type in your own browser tab. We don’t get it unless you email it to us. Cloudflare hosts the site and sees technical details such as your IP address.</p></div>
+      <div><h3>If you’re a student</h3><p>The sign-up form asks for your name, email, phone number, college and studies, free days, where you can work, experience with kids, job interests, and whether you’ll do a background check and TB test. Please don’t put medical details in it. It’s a Google Form, so Google stores your answers under <a href="https://policies.google.com/privacy">its own privacy policy</a>.</p><p>Later, we may interview you, call your references, and help you collect your transcripts and TB result. We use all of this to contact you, get you ready and match you with aide jobs.</p></div>
+      <div><h3>If you work for a district</h3><p>We use what you email us to answer you and to find candidates. Please leave out children’s names and details.</p></div>
+      <div><h3>Who sees your information</h3><p>We share a student’s details with a district only if the student said yes on the form and then agreed to that specific opening. Google also handles our email. We would share information if the law required it. We don’t sell anyone’s information.</p></div>
+      <div><h3>See it, fix it or delete it</h3><p>You can ask to see, correct or delete your information, or to stop us sharing it. Our email address for this will be listed here before the site opens. We’ll check it’s really you. We keep student details while we’re helping you look for a job. The law may make us keep some records longer, and a district keeps its own copy of anything we’ve already sent.</p></div>
+      <div><h3>Changes</h3><p>These rules take effect the day the site opens. If we change them, we’ll post the new version here with a new date.</p></div>
     </div>
   </div>
 </section>
@@ -751,7 +753,7 @@
 
 <footer class="foot on-blue">
   <div class="wrap">
-    <a class="logo" href="#top" style="text-decoration:none"><svg viewBox="0 0 60 70" aria-hidden="true" focusable="false"><path class="logo-legs" d="M18 26v14M42 26v14M16 46l-5 19M44 46l5 19" fill="none" stroke-width="5" stroke-linecap="round"/><rect x="9" y="5" width="42" height="24" rx="6" fill="#ffc93c"/><rect x="7" y="38" width="46" height="10" rx="5" fill="#ffc93c"/></svg> SchoolLink</a>
+    <a class="logo" href="#top"><svg viewBox="0 0 60 70" aria-hidden="true" focusable="false"><path class="logo-legs" d="M18 26v14M42 26v14M16 46l-5 19M44 46l5 19" fill="none" stroke-width="5" stroke-linecap="round"/><rect x="9" y="5" width="42" height="24" rx="6" fill="#ffc93c"/><rect x="7" y="38" width="46" height="10" rx="5" fill="#ffc93c"/></svg> SchoolLink</a>
     <nav aria-label="Footer">
       <ul>
         <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSe8dDav5uXEb0Ac6SUZpH6BnjQTa450ojxPFVRe2us-tpG50Q/viewform">Student sign-up</a></li>

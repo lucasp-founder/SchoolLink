@@ -21,7 +21,7 @@
 .no-world .hero-stage{padding-top:var(--band)}
 
 /* the scroll story */
-@media (scripting:enabled) and (prefers-reduced-motion:no-preference){
+@media (scripting:enabled) and (prefers-reduced-motion:no-preference) and (min-height:440px){
   html:not(.no-world) .hero{height:420vh}
   html:not(.no-world) .hero-open{position:absolute;inset:0 0 auto}
   html:not(.no-world) .hero-stage{position:sticky;top:0;display:block;height:100vh;height:100lvh;max-width:none;padding:0;margin:0;overflow:clip}
@@ -41,11 +41,11 @@
   .hero-actions{justify-content:flex-start;gap:10px}
   .hero-actions .btn{padding-inline:18px}
 }
-@media (max-width:859px) and (scripting:enabled) and (prefers-reduced-motion:no-preference){
+@media (max-width:859px) and (scripting:enabled) and (prefers-reduced-motion:no-preference) and (min-height:440px){
   html:not(.no-world) .hero-stage{height:100vh;height:100svh}
   html:not(.no-world) .hero .slot{inset:72px 0 218px}
   html:not(.no-world) .hero-steps{left:var(--gut);right:var(--gut);width:auto;max-width:560px;top:auto;bottom:0;height:218px}
   html:not(.no-world) .hero-step{justify-content:flex-start}
   .hero-step p{margin-top:.55em;max-width:42ch}
 }
-@media (min-width:600px) and (max-width:859px) and (scripting:enabled) and (prefers-reduced-motion:no-preference){html:not(.no-world) .hero .slot{inset:72px 40px 270px}}
+@media (min-width:600px) and (max-width:859px) and (scripting:enabled) and (prefers-reduced-motion:no-preference) and (min-height:440px){html:not(.no-world) .hero .slot{inset:72px 40px 270px}}

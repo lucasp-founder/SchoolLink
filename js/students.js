@@ -27,10 +27,23 @@ const HINTS = {
   mine: 'Click or drag over the hours you have class. Blue is class, yellow is free.',
 };
 
-const CHAIR = `<svg viewBox="0 0 60 76" aria-hidden="true" focusable="false">
-  <path class="legs" d="M17 28v16M43 28v16M14 50 8 73M46 50l6 23M21 50l-2 17M39 50l2 17"/>
-  <rect class="shell" x="10" y="3" width="40" height="27" rx="8"/>
-  <rect class="shell" x="6" y="41" width="48" height="11" rx="5.5"/></svg>`;
+// Built node by node: the security headers block HTML made from strings.
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+  node.append(...children);
+  return node;
+}
+function drawing(tag, attrs, ...children) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+  node.append(...children);
+  return node;
+}
+const chair = () => drawing('svg', { viewBox: '0 0 60 76', 'aria-hidden': 'true', focusable: 'false' },
+  drawing('path', { class: 'legs', d: 'M17 28v16M43 28v16M14 50 8 73M46 50l6 23M21 50l-2 17M39 50l2 17' }),
+  drawing('rect', { class: 'shell', x: 10, y: 3, width: 40, height: 27, rx: 8 }),
+  drawing('rect', { class: 'shell', x: 6, y: 41, width: 48, height: 11, rx: 5.5 }));
 
 const root = document.querySelector('.students [data-fit]');
 if (root) start(root);
@@ -57,23 +70,16 @@ function start(tool) {
 
   function buildGrid() {
     DAYS.forEach((day, d) => {
-      const head = document.createElement('th');
-      head.scope = 'col';
-      head.innerHTML = `${day.slice(0, 3)}<span class="rest">${day.slice(3)}</span>`;
-      head.setAttribute('aria-label', day);
-      $('days').append(head);
+      $('days').append(el('th', { scope: 'col', 'aria-label': day }, day.slice(0, 3), el('span', { class: 'rest' }, day.slice(3))));
 
-      const seat = document.createElement('td');
-      seat.className = 'fit-seat';
-      seat.innerHTML = `${CHAIR}<span></span>`;
+      const seat = el('td', { class: 'fit-seat' }, chair(), el('span'));
       $('seats').append(seat);
       seats.push(seat);
       cells[d] = [];
     });
 
     for (let r = 0; r < ROWS; r++) {
-      const row = document.createElement('tr');
-      row.innerHTML = `<th scope="row"><span>${HOURS[r]}</span></th>`;
+      const row = el('tr', {}, el('th', { scope: 'row' }, el('span', {}, HOURS[r])));
       DAYS.forEach((day, d) => {
         const button = document.createElement('button');
         button.type = 'button';

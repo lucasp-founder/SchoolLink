@@ -2,7 +2,7 @@
    Backpack is the college student, Chair is the job waiting to be filled, Clipboard is the district that decides.
    Each one is 1 unit tall, stands with its feet at y = 0 and faces +z.
    createFriend(kind) returns { root, pose(state, dt, now) }; js/world.js decides where they are and what they feel. */
-import * as THREE from 'three';
+import * as THREE from '../assets/vendor/three.module.min.js';
 import { RoundedBoxGeometry } from '../assets/vendor/RoundedBoxGeometry.js';
 
 export const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));

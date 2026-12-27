@@ -124,9 +124,8 @@ function buildScene(THREE, RoundedBoxGeometry, canvas, small) {
   panel('#ffe6c4', 5, [-9, 4, 3], [0.2, 6, 7]);
   panel('#cfe0ff', 3, [8, 3, 5], [0.2, 5, 7]);
   panel('#c79d70', 1, [0, -6, 0], [16, 0.2, 16]);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(studio, 0.03).texture;
-  pmrem.dispose();
+  const bake = () => { renderer.setClearColor(GROUND, 1); const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromScene(studio, 0.03).texture; pmrem.dispose(); };
+  bake();
 
   const toSun = V(-0.78, 0.45, 0.36).normalize();
   const sun = new THREE.DirectionalLight('#ffedcf', 2.7);
@@ -367,7 +366,7 @@ function buildScene(THREE, RoundedBoxGeometry, canvas, small) {
   }
 
   return {
-    resize, setProgress,
+    resize, setProgress, bake,
     render() { renderer.render(scene, camera); },
     inspect: () => ({ step: curve.step, chairs, camera, rest, blocks }),
     dispose() { renderer.dispose(); },
@@ -420,10 +419,10 @@ function start(root) {
     let p = still || shown < 0 ? want : lerp(shown, want, 1 - Math.exp(-Math.min(gap, 0.1) * 12));   // evens out wheel steps
     if (Math.abs(want - p) < 0.0006) p = want;
     if (p !== shown || dirty) {
-      world.setProgress(p); world.render();
-      shown = p; dirty = false;
       slow = gap > 0.045 ? slow + 1 : Math.max(0, slow - 1);     // a device that cannot keep up gets fewer pixels
       if (slow > 14 && ratio > 1) { ratio = Math.max(1, ratio * 0.75); slow = 0; fit(); }
+      world.setProgress(p); world.render();
+      shown = p; dirty = false;
     }
     if (p !== want) wake(); else last = 0;
   }
@@ -449,7 +448,7 @@ function start(root) {
   new ResizeObserver(fit).observe(stage);
   addEventListener('scroll', wake, { passive: true });
   document.addEventListener('visibilitychange', wake);
-  canvas.addEventListener('webglcontextlost', giveUp);
+  canvas.addEventListener('webglcontextlost', () => { dead = true; root.classList.remove('has-scene'); });
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; last = 0; if (visible) wake(); }, { rootMargin: '10% 0px' }).observe(stage);
 
   const soon = new IntersectionObserver(async ([entry]) => {
@@ -457,9 +456,11 @@ function start(root) {
     soon.disconnect();
     try {
       const [THREE, { RoundedBoxGeometry }] = await Promise.all([
-        import('three'), import('../assets/vendor/RoundedBoxGeometry.js'), document.fonts?.ready,
+        import('../assets/vendor/three.module.min.js'), import('../assets/vendor/RoundedBoxGeometry.js'), document.fonts?.ready,
       ]);
       world = buildScene(THREE, RoundedBoxGeometry, canvas, small);
+      // after three.js has added its own listener, which must run first
+      canvas.addEventListener('webglcontextrestored', () => { dead = false; root.classList.add('has-scene'); world.bake(); fit(); });
       setMode(); fit();
       world.setProgress(progress()); world.render();             // compile before it scrolls into view
       root.dispatchEvent(new CustomEvent('finale-ready', { detail: world }));

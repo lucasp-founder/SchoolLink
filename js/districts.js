@@ -54,7 +54,7 @@ function setup(root) {
   });
 
   function readValues() {
-    return Object.fromEntries(FIELDS.map((name) => [name, field(name).value.trim()]));
+    return Object.fromEntries(FIELDS.map((name) => [name, field(name).value.trim().replace(/\p{Cs}/gu, "\uFFFD")]));
   }
 
   function showError(name, text) {
@@ -84,6 +84,11 @@ function setup(root) {
       const to = encodeURIComponent(address).replace("%40", "@");
       const mailBody = encodeURIComponent(body.replace(/\n/g, "\r\n"));
       mail.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${mailBody}`;
+      if (mail.href.length > 1900) {
+        mail.hidden = true;
+        mail.removeAttribute("href");
+        where.textContent = `This message is too long for some email apps to open. Copy it and paste it into an email to ${address}.`;
+      }
     } else {
       where.textContent = "Our email address will be listed here soon. Copy your message and keep it ready.";
       mail.removeAttribute("href");
@@ -128,7 +133,7 @@ function findErrors(v) {
   if (!v.district) errors.district = "Enter the name of your district or school.";
   if (!v.name) errors.name = "Enter your name so we know who to reply to.";
   if (!v.email) errors.email = "Enter your work email.";
-  else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email)) errors.email = "Check this email. It should look like name@district.org.";
+  else if (!/^[^\s@]+@[^\s@.]+(\.[^\s@.]+)+$/.test(v.email)) errors.email = "Check this email. It should look like name@district.org.";
   if (!v.role) errors.role = "Choose the role you need to fill.";
   if (!v.openings) errors.openings = "Enter how many openings you have.";
   else if (!/^\d+$/.test(v.openings) || Number(v.openings) < 1) errors.openings = "Use a whole number, 1 or more.";

@@ -373,9 +373,8 @@ function buildScene(THREE, RoundedBoxGeometry, canvas, small) {
   panel('#fff1dd', 4, [9, 4, 6], [0.2, 6, 6]);
   panel('#dce8ff', 3, [-8, 3, 5], [0.2, 5, 7]);
   panel('#c79d70', 1, [0, -6, 0], [16, 0.2, 16]);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(studio, 0.03).texture;
-  pmrem.dispose();
+  const bake = () => { const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromScene(studio, 0.03).texture; pmrem.dispose(); };
+  bake();
   for (const m of [painted, matte]) m.envMapIntensity = 0.42;
 
   const hemi = new THREE.HemisphereLight('#e8f0ff', '#d8b48c', 1.05);
@@ -889,7 +888,7 @@ function buildScene(THREE, RoundedBoxGeometry, canvas, small) {
   }
 
   return {
-    setTime, setView,
+    setTime, setView, bake,
     render: () => renderer.render(scene, camera),
     resize(w, h, ratio) { renderer.setPixelRatio(ratio); renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); },
     dispose: () => renderer.dispose(),
@@ -922,7 +921,7 @@ async function start(root) {
   let world;
   try {
     const [THREE, { RoundedBoxGeometry }] = await Promise.all([
-      import('three'), import('../assets/vendor/RoundedBoxGeometry.js'),
+      import('../assets/vendor/three.module.min.js'), import('../assets/vendor/RoundedBoxGeometry.js'),
       document.fonts?.load('800 40px "Bricolage Grotesque"').catch(() => {}),
     ]);
     world = buildScene(THREE, RoundedBoxGeometry, canvas, small);
@@ -1013,11 +1012,11 @@ async function start(root) {
     if (moved) { world.setTime(time, calm.matches); showWords(); shown = time; }
     if (viewDirty) world.setView(az, el);
     if (moved || viewDirty) {
-      world.render();
-      if (!root.classList.contains('is-live')) root.classList.add('is-live');
       // a device that cannot keep up gets fewer pixels
       slow = gap > 0.045 ? slow + 1 : Math.max(0, slow - 1);
       if (slow > 14 && ratio > 1) { ratio = Math.max(1, ratio * 0.75); slow = 0; fit(); }
+      world.render();
+      if (!root.classList.contains('is-live')) root.classList.add('is-live');
     }
     viewDirty = false;
     const wantAz = clamp(azTo + spin + leanX, rad(4), rad(64));
@@ -1038,7 +1037,8 @@ async function start(root) {
     if (onScreen) wake();
   }, { rootMargin: '80px' }).observe(stage);
   document.addEventListener('visibilitychange', () => { last = 0; wake(); });
-  canvas.addEventListener('webglcontextlost', () => { dead = true; giveUp(); });
+  canvas.addEventListener('webglcontextlost', () => { dead = true; root.classList.remove('is-live'); });
+  canvas.addEventListener('webglcontextrestored', () => { dead = false; world.bake(); shown = -1; viewDirty = true; wake(); });
 
   // the opening move, once at least a third of the room is in view
   if (!introduced) {

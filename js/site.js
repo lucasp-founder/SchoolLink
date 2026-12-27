@@ -52,7 +52,7 @@ document.querySelectorAll('.need-group').forEach((group) => {
 /* ---------- six stops ---------- */
 const trip = document.querySelector('.how-trip'), stage = trip.querySelector('.how-stage'), road = trip.querySelector('.slot');
 const steps = [...trip.querySelectorAll('.how-step')];
-const roomy = matchMedia('(min-height:560px) and (prefers-reduced-motion:no-preference)');
+const roomy = matchMedia('(min-height:540px) and (prefers-reduced-motion:no-preference)');
 const pin = () => { html.classList.toggle('how-pin', roomy.matches && !html.classList.contains('no-world')); travel(); };
 let at = 0;
 function travel() {

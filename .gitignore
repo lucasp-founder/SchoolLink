@@ -1,2 +1,9 @@
 .wrangler
 node_modules
+.env*
+.dev.vars*
+.DS_Store
+.claude/settings.local.json
+*.patch
+*.bak
+*.log

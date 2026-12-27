@@ -4,7 +4,7 @@
 
    Parts that move together are merged into one mesh with painted vertices,
    which keeps every scene well under sixty draw calls. */
-import * as THREE from "three";
+import * as THREE from "../assets/vendor/three.module.min.js";
 
 /* ---------- timing ---------- */
 const { sin, cos, PI, max, min, abs } = Math;

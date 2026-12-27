@@ -12,7 +12,7 @@ The site is set up for Cloudflare Workers static assets (`wrangler.jsonc`). The 
 
 Still to decide: the contact email. Put it in `data-contact-email` at the top of `index.html`. Until then the district form only lets people copy their message.
 
-`_headers` sets caching and security headers, `.assetsignore` lists files that must not be uploaded, and `404.html` is the page for a wrong address.
+`_headers` sets caching and security headers. The security policy blocks inline scripts, inline styles and anything loaded from another site, so an analytics tag or an embedded widget won't work until it is allowed there. `.assetsignore` lists the only files that get uploaded, and `404.html` is the page for a wrong address.
 
 ## Where things are
 
@@ -27,7 +27,7 @@ Still to decide: the contact email. Put it in `data-contact-email` at the top of
 - `js/finale.js`: the 43 chairs at the end
 - `js/students.js`: the week checker, including the pay figures and their source
 - `js/districts.js`: the request form
-- `assets/vendor/`: three.js r160 (MIT licence)
+- `assets/vendor/`: three.js r160 (MIT licence). The only edit is in `RoundedBoxGeometry.js`, which imports three.js by its file name so the page needs no import map. Browsers keep these files for 30 days, so put a new version in a new folder
 
 Without WebGL the page drops the 3D scenes. With reduced motion set, the characters hold still and nothing pins.
 

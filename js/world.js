@@ -1,7 +1,7 @@
 /* The world: one see-through 3D canvas behind the whole page, where Backpack, Chair and Clipboard live.
    Sections: light > toy box > the opening (a student gets ready to be hired) > travelling > the loop.
    One world unit is one CSS pixel at z = 0, so every [data-slot] in the page can be drawn into exactly. */
-import * as THREE from 'three';
+import * as THREE from '../assets/vendor/three.module.min.js';
 import { RoundedBoxGeometry } from '../assets/vendor/RoundedBoxGeometry.js';
 import { createFriend, clamp, lerp, smooth } from './friends.js';
 
@@ -48,9 +48,8 @@ export function studio(renderer, scene) {
   panel('#fff3e2', 4, [-9, 4, 6], [0.2, 6, 6]);
   panel('#e2ebff', 3, [8, 3, 5], [0.2, 5, 7]);
   panel('#d3dbea', 1, [0, -6, 0], [16, 0.2, 16]);
-  const pmrem = new THREE.PMREMGenerator(renderer);
-  scene.environment = pmrem.fromScene(room, 0.03).texture;
-  pmrem.dispose();
+  const bake = () => { const pmrem = new THREE.PMREMGenerator(renderer); scene.environment = pmrem.fromScene(room, 0.03).texture; pmrem.dispose(); };
+  bake();
 
   const hemi = new THREE.HemisphereLight('#ffffff', '#bfcbe2', 1.25);
   const sun = new THREE.DirectionalLight('#fff8ee', 2.5), fill = new THREE.DirectionalLight('#eef0ff', 0.7);
@@ -58,7 +57,7 @@ export function studio(renderer, scene) {
   sun.castShadow = true;
   scene.add(hemi, sun, sun.target, fill);
   for (const l of [hemi, sun, fill]) l.layers.enableAll();
-  return { sun };
+  return { sun, bake };
 }
 
 /* ---------- Toy box: what js/props.js builds with ---------- */
@@ -488,7 +487,11 @@ function buildOpening(kit) {
 
 function start(canvas) {
   const html = document.documentElement, calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const giveUp = () => { html.classList.add('no-world'); canvas.style.visibility = 'hidden'; };
+  const giveUp = () => {
+    const seen = scrollY > 0 && document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest('main p, main li, main h2, main h3, main section'), was = seen && seen.getBoundingClientRect().top;
+    html.classList.add('no-world'); canvas.style.visibility = 'hidden';
+    if (seen) setTimeout(() => scrollBy(0, seen.getBoundingClientRect().top - was));   // the page just got shorter: keep the reader's place
+  };
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); } catch { giveUp(); return; }
 
@@ -757,12 +760,11 @@ function start(canvas) {
       if (ground > 0.02 && !(s.slot?.build && s.lift > 3 * s.slot.k)) { m.visible = true; m.material.opacity = 0.36 * ground; m.position.set(s.x, s.y - s.s * 0.005, s.z - s.s * 0.12); m.scale.set(s.s * 1.05, s.s * 0.24, 1); }
     });
 
+    slow = gapMs > 45 && last ? slow + 1 : Math.max(0, slow - 1);         // struggling devices get fewer pixels
+    if (slow > 20 && ratio > 1) { ratio = Math.max(1, ratio * 0.75); slow = 0; fit(); }
     renderer.clear(); renderer.shadowMap.needsUpdate = true;
     camera.layers.set(0); renderer.render(scene, camera);
     if (twoPass) { renderer.clearDepth(); camera.layers.set(1); renderer.render(scene, camera); }   // friends stay in front of the swinging site
-
-    slow = gapMs > 45 && last ? slow + 1 : Math.max(0, slow - 1);         // struggling devices get fewer pixels
-    if (slow > 20 && ratio > 1) { ratio = Math.max(1, ratio * 0.75); slow = 0; fit(); }
 
     if (moving || awake || energy > 0.01) wake(0);
     else { last = 0; clearTimeout(nap); if (!calm.matches && anyInView()) nap = setTimeout(() => { alive = performance.now() + 700; wake(0); }, 1800 + Math.random() * 2200); }
@@ -788,7 +790,13 @@ function start(canvas) {
   addEventListener('scroll', () => wake(), { passive: true });
   document.addEventListener('visibilitychange', () => { last = 0; clearTimeout(nap); wake(); });
   calm.addEventListener('change', change);
-  canvas.addEventListener('webglcontextlost', () => { failed = true; giveUp(); });
+  let lost = 0;
+  const waitForIt = () => { lost = setTimeout(() => (document.hidden ? waitForIt() : giveUp()), 5000); };
+  canvas.addEventListener('webglcontextlost', () => { failed = true; canvas.style.visibility = 'hidden'; clearTimeout(lost); waitForIt(); });
+  canvas.addEventListener('webglcontextrestored', () => {
+    if (html.classList.contains('no-world')) return;
+    clearTimeout(lost); failed = false; light.bake(); canvas.style.visibility = away ? 'hidden' : ''; change();
+  });
   document.fonts?.ready.then(change);
 
   fit(); checkPage(); change();
