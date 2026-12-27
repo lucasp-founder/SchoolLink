@@ -6,7 +6,7 @@
 .guide h1{max-width:16ch;font-size:clamp(40px,6.4vw,92px);letter-spacing:-.04em;margin-bottom:28px}
 .guide h2{max-width:22ch;font-size:clamp(28px,3.4vw,44px);line-height:1.04;margin:clamp(48px,6vw,80px) 0 16px}
 .guide h3{margin:28px 0 8px}
-.guide p+p,.guide ul,.guide ol,.guide-table+.note{margin-top:16px}
+.guide p+p,.guide ul+p,.guide ul,.guide ol,.guide-table+.note{margin-top:16px}
 .guide ul,.guide ol{display:grid;gap:10px;padding-left:1.3em}
 .guide ul{list-style:disc}
 .guide ol{list-style:decimal}
