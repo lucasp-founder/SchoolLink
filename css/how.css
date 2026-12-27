@@ -1,64 +1,40 @@
-/* How it works. Lane colours: you = white, SchoolLink = blue, the district = mid sky. */
-.how{background:var(--sky);padding-bottom:0}
-.how .how-head{display:grid;max-width:1680px;gap:20px;margin-bottom:clamp(36px,5vw,64px)}
-.how .how-head h2{max-width:17ch}
+/* How it works: six stops on a small planet. js/site.js marks the stop you are at and turns the planet (js/props.js).
+   When the section can't pin (no script, no WebGL, short window, reduced motion) it is a plain list. */
+.how{padding-top:var(--band)}
+.how-head{display:grid;gap:24px}
+.how-head h2{max-width:13ch}
+.how-stage{display:grid;gap:32px;padding-block:clamp(40px,6vw,80px) var(--band)}
+.how-steps{display:grid;gap:26px;counter-reset:step}
+.how-step{counter-increment:step;position:relative;padding-left:64px}
+.how-step::before{content:counter(step);position:absolute;left:0;top:-3px;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--white);color:var(--ink);font:800 23px/1 var(--display)}
+.how-step h3{font-size:clamp(26px,2.7vw,42px);line-height:1.04;letter-spacing:-.03em}
+.how-more>div{min-height:0;overflow:hidden}
+.how-more p{max-width:44ch;font-size:clamp(17px,1.3vw,20px);line-height:1.42}
+.how-who{width:fit-content;margin:12px 0 8px;padding:5px 12px;border-radius:7px;background:#3f7ff2;color:var(--white);font-weight:650;font-size:16px!important}
+.how-you .how-who{background:#2261d3}
+.how-us .how-who{background:var(--yellow);color:var(--ink)}
+.how-district .how-who{background:var(--coral);color:var(--ink)}
+.how .slot{display:none}
 
-.how .how-you{background:var(--white);color:var(--ink)}
-.how .how-us{background:var(--blue);color:var(--white)}
-.how .how-district{background:var(--sky-mid);color:var(--ink)}
-/* no floor patch under the chair here: it stands on the road */
-.how .how-chair{--chair-floor:transparent}
-.how .how-num{display:grid;place-items:center;width:48px;height:48px;border:3px solid var(--ink);border-radius:50%;background:var(--yellow);color:var(--ink);font:800 24px/1 var(--display)}
-.how .how-text h3+p{margin-top:8px}
-.how .how-text p{font-size:16.5px;line-height:1.42}
-
-/* Phones and tablets: one straight road down the left, each stop coloured by lane */
-@media (max-width:1199.98px){
-  .how .how-lanes,.how .how-road{display:none}
-  .how .how-step{position:relative}
-  .how .how-text{padding:30px var(--gut) 34px calc(var(--gut) + 72px)}
-  .how .how-text>*{max-width:46ch}
-  .how .how-num{position:absolute;z-index:1;left:var(--gut);top:30px}
-  .how .how-step::before{content:"";position:absolute;left:calc(var(--gut) + 17px);top:0;bottom:0;width:14px;background:var(--yellow);border:solid var(--ink);border-width:0 3px}
-  .how .how-step-1::before{top:50px}
-  .how .how-step-6::before{bottom:auto;height:44px;border-bottom-width:3px;border-radius:0 0 7px 7px}
-  .how .how-text .how-who{margin-bottom:4px;font-weight:650}
-  .how .how-text h3{font-size:25px}
-  .how .how-help{padding-block:22px 26px}
-  .how .how-chair{width:112px;margin:-22px 0 0 calc(var(--gut) + 60px);padding-bottom:16px}
+.how-pin .how-trip{height:560vh}
+.how-pin .how-stage{position:sticky;top:0;height:100vh;height:100svh;padding-block:72px 0;overflow:clip}
+.how-pin .how .slot{display:block;min-height:0}
+@media (min-width:900px){
+  .how-head{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:end}
+  html:not(.how-pin) .how-steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:56px 40px}
+  .how-pin .how-stage{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px}
+  .how-pin .how-steps{align-content:center;gap:16px}
+  .how-pin .how-step h3{padding-top:3px;transition:font-size .35s}
+  .how-pin .how-step:not(.is-now) h3{font-size:clamp(22px,1.9vw,30px)}
+  .how-pin .how-step::before{transition:background-color .3s}
+  .how-pin .how-step.is-now::before{background:var(--yellow)}
+  .how-pin .how-more{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.3,.8,.3,1)}
+  .how-pin .how-step.is-now .how-more{grid-template-rows:1fr}
 }
-
-/* Wide screens: three full-width lanes with the road weaving through them.
-   Lane height and column widths match the road's viewBox (1344 x 840). */
-@media (min-width:1200px){
-  .how{--lane:324px;--stop:calc(var(--lane)*85/280)} /* --stop: how far down a lane the road runs */
-  .how .how-head{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:48px;align-items:end}
-  .how .how-map{position:relative}
-  .how .how-lane{height:var(--lane)}
-  .how .how-lane span{display:block;max-width:1680px;margin-inline:auto;padding:18px var(--gut);font:800 25px/1.2 var(--display);letter-spacing:-.02em}
-  .how .how-lane-you{background:var(--white)}
-  .how .how-lane-us{background:var(--blue);color:var(--white)}
-  .how .how-lane-district{background:var(--sky-mid)}
-  .how .how-route{position:absolute;inset:0;max-width:1680px;margin-inline:auto;padding-inline:var(--gut)}
-  .how .how-steps{position:relative;display:grid;height:100%;grid-template:repeat(3,var(--lane))/200fr 240fr 240fr 220fr 220fr 224fr}
-  .how .how-road{position:absolute;left:var(--gut);top:0;width:calc(100% - 2*var(--gut));height:100%}
-  .how .how-road path{fill:none;stroke-linecap:round;vector-effect:non-scaling-stroke}
-  .how .how-road-edge{stroke:var(--ink);stroke-width:18px}
-  .how .how-road-fill{stroke:var(--yellow);stroke-width:12px}
-
-  .how .how-step{position:relative;min-width:0;background:none;padding:calc(var(--stop) - 24px) 40px 0 0}
-  .how .how-text{background:none;padding-top:14px}
-  .how .how-text h3{font-size:22px}
-  .how .how-who{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-  .how .how-step-1{grid-area:1/1}
-  .how .how-step-2{grid-area:2/2}
-  .how .how-step-3{grid-area:1/3/3/4}
-  .how .how-step-3 .how-help{position:absolute;top:var(--lane);left:0;right:40px;padding-top:calc(var(--stop) + 38px)}
-  .how .how-step-4{grid-area:2/4}
-  .how .how-step-5{grid-area:3/5/4/7;padding-right:calc(50% + 4px)}
-  .how .how-step-6{grid-area:2/6;padding:calc(var(--stop) - 24px) 0 0}
-  .how .how-chair{position:absolute;right:4%;top:calc(var(--stop) - 147px);width:140px}
-}
-@media (min-width:1400px){
-  .how{--lane:280px}
+@media (max-width:899.98px){
+  .how-pin .how-stage{grid-template-rows:minmax(0,1fr) 252px;gap:0}
+  .how-pin .how .slot{order:-1;margin-inline:calc(var(--gut)*-1)}
+  .how-pin .how-steps{position:relative;display:block;margin-inline:calc(var(--gut)*-1);background:var(--field)}   /* the planet's horizon */
+  .how-pin .how-step{position:absolute;inset:26px var(--gut) 0;padding-left:56px;opacity:0;transform:translateY(28px);transition:opacity .22s,transform .35s cubic-bezier(.3,.8,.3,1)}
+  .how-pin .how-step.is-now{opacity:1;transform:none}
 }

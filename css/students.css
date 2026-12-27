@@ -1,12 +1,18 @@
 /* Student section: week grid, three questions, live verdict, requirements strip.
    Colour code: blue = class, pale yellow = a free hour, full yellow = a whole free day. */
-.students{--free-hour:#fff1c7;--line:#c5d2ea}
+.students{--free-hour:#fff1c7;--line:#a9bfe8}
 .students [hidden]{display:none!important}
 
 /* Layout */
-.students .fit{display:grid;gap:40px;grid-template-columns:minmax(0,1fr)}
+.students-open{display:grid;gap:24px;margin-bottom:clamp(32px,5vw,64px)}
+.students-open h2{max-width:10ch}
+.students-open .lede{margin-top:24px}
+.students .slot{min-height:clamp(330px,44vw,680px)}
+.students .fit-week,.students .fit-questions{min-width:0;padding:clamp(18px,3vw,40px);border-radius:var(--r-lg);background:var(--white);color:var(--ink)}
+@media (min-width:900px){.students-open{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+.students .fit{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
 @media (min-width:1000px){
-  .students .fit{grid-template-columns:minmax(0,1.5fr) minmax(360px,1fr);column-gap:clamp(40px,5vw,72px);row-gap:56px}
+  .students .fit{grid-template-columns:minmax(0,1.5fr) minmax(360px,1fr);gap:20px}
   .students .fit-week,.students .fit-questions{grid-column:1}
   .students .fit-result{grid-column:2;grid-row:1/span 2;align-self:start;position:sticky;top:96px}
 }
@@ -74,9 +80,9 @@
 .students .fit-options input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--blue);outline:0}
 
 /* Verdict */
-.students .fit-result{display:grid;gap:18px;padding:clamp(24px,3vw,36px);border-radius:var(--r-lg);background:var(--sky)}
+.students .fit-result{display:grid;gap:18px;padding:clamp(24px,3vw,36px);border-radius:var(--r-lg);background:var(--blue-deep);color:var(--white)}
 .students .fit-result h3{font-size:clamp(30px,3vw,42px);line-height:1.02;letter-spacing:-.028em}
-.students .fit-pay{display:grid;gap:8px;padding-block:18px;border-block:2px solid var(--sky-mid)}
+.students .fit-pay{display:grid;gap:8px;padding-block:18px;border-block:1px solid var(--sky-mid)}
 .students .fit-pay strong{display:block;font:800 clamp(27px,2.5vw,34px)/1.1 var(--display);letter-spacing:-.02em}
 .students .fit-needs{display:grid;gap:12px}
 .students .fit-needs strong{display:block}
@@ -92,8 +98,8 @@
 .students .needs{margin-top:clamp(64px,7vw,96px)}
 .students .needs-strip{display:grid;gap:36px;margin-top:22px}
 .students .needs-strip p{padding:9px 14px;font-weight:650}
-.students .needs-us p{background:var(--sky)}
-.students .needs-district p{background:var(--blue);color:var(--white)}
+.students .needs-us p{background:var(--yellow);color:var(--ink)}
+.students .needs-district p{background:var(--coral);color:var(--ink)}
 .students .needs-strip ul{display:grid;gap:18px;padding-top:18px}
 .students .needs-strip li{padding-inline:14px;font-size:16px;line-height:1.45}
 .students .needs-strip strong{display:block;margin-bottom:4px;font-size:17px;line-height:1.3}

@@ -1,5 +1,9 @@
-/* District section: blue field, one paper summary, split of duties, terms, request builder */
+/* District section: the bus, one paper summary, split of duties, terms, request builder */
 .districts [hidden]{display:none!important}
+.districts .districts-bus{min-height:0;height:clamp(300px,42vw,600px);margin-bottom:clamp(20px,3vw,48px)}
+.districts .section-head{max-width:none}
+.districts .section-head h2{max-width:14ch}
+@media (min-width:900px){.districts .section-head{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 64px}.districts .section-head h2{grid-column:1/-1}}
 .districts h4{margin:0;font:800 clamp(24px,2.4vw,32px)/1.1 var(--display);letter-spacing:-.02em}
 .districts .part-title{font-size:clamp(28px,3.4vw,44px);line-height:1.04;letter-spacing:-.026em}
 
@@ -33,9 +37,9 @@
   .districts .sheet-row{display:grid;grid-template-columns:128px 1fr;gap:18px;min-height:78px;align-content:center;align-items:baseline}
   .districts .days{margin-top:0}
   /* Notes sit outside the paper, alternating sides, each joined to its own row */
-  .districts .check{position:absolute;top:50%;left:calc(100% + var(--gap));width:calc((100cqw - var(--sheet))/2 - var(--gap));margin:0;padding:0;background:none;color:var(--white);font-size:16.5px;transform:translateY(-50%)}
+  .districts .check{position:absolute;top:50%;left:calc(100% + var(--gap));width:calc((100cqw - var(--sheet))/2 - var(--gap));margin:0;padding:0;background:none;color:var(--on);font-size:16.5px;transform:translateY(-50%)}
   .districts .check::before{content:"";position:absolute;top:50%;right:calc(100% + 12px);width:calc(var(--gap) - 4px);height:2px;background:var(--sky-mid)}
-  .districts .check::after{content:"";position:absolute;top:50%;right:calc(100% + var(--gap) + 3px);width:12px;height:12px;margin-top:-5px;border-radius:50%;background:var(--blue);border:2px solid var(--white)}
+  .districts .check::after{content:"";position:absolute;top:50%;right:calc(100% + var(--gap) + 3px);width:12px;height:12px;margin-top:-5px;border-radius:50%;background:var(--field);border:2px solid currentColor}
   .districts .sheet-row:nth-child(even) .check{left:auto;right:calc(100% + var(--gap));text-align:right}
   .districts .sheet-row:nth-child(even) .check::before{right:auto;left:calc(100% + 12px)}
   .districts .sheet-row:nth-child(even) .check::after{right:auto;left:calc(100% + var(--gap) + 3px)}
@@ -46,13 +50,13 @@
 .districts .split{display:grid;margin-top:32px;border-radius:var(--r-lg);overflow:hidden}
 .districts .split-side{padding:clamp(24px,4vw,52px)}
 .districts .split-us{background:var(--white);color:var(--ink)}
-.districts .split-you{background:var(--blue-deep)}
+.districts .split-you{background:var(--coral);color:var(--ink)}
 .districts .split-side ul{margin-top:18px}
-.districts .split-side li{padding:12px 0;border-top:1px solid rgb(169 191 232/.55);font-size:clamp(17px,1.5vw,20px);line-height:1.35}
+.districts .split-side li{padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);font-size:clamp(17px,1.5vw,20px);line-height:1.35}
 
 /* Terms */
-.districts .terms{margin-top:32px;border-bottom:1px solid var(--sky-mid)}
-.districts .terms>div{display:grid;gap:10px;padding:24px 0 26px;border-top:1px solid var(--sky-mid)}
+.districts .terms{margin-top:32px;border-bottom:1px solid currentColor}
+.districts .terms>div{display:grid;gap:10px;padding:24px 0 26px;border-top:1px solid currentColor}
 .districts .terms dt{font:800 clamp(22px,2.3vw,30px)/1.12 var(--display);letter-spacing:-.02em;text-wrap:balance}
 .districts .terms dd{max-width:58ch;font-size:clamp(17px,1.4vw,19px)}
 

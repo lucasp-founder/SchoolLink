@@ -4,10 +4,10 @@
 <head>
 <meta charset="utf-8">
 <title>SchoolLink</title>
-<meta name="claude:search" content="Business website for SchoolLink, which helps college students find paid classroom aide jobs at local school districts. Opens on an interactive 3D toy classroom with a time-of-day slider. Includes a week checker for students, a chart of job postings drawn as chairs, a request form for districts, questions and privacy.">
+<meta name="claude:search" content="Business website for SchoolLink, which helps college students find paid classroom aide jobs at local school districts. One flowing scroll told by three 3D characters: a chair, a backpack and a clipboard. Has an interactive toy classroom with a time-of-day slider, a week checker for students, a chart of job postings drawn as chairs, a request form for districts, questions and privacy.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="SchoolLink helps college students find paid classroom aide jobs at local school districts. Free for students. Districts meet candidates who are ready before the interview.">
-<meta name="theme-color" content="#17408b">
+<meta name="theme-color" content="#cfe5ff">
 <meta property="og:type" content="website">
 <meta property="og:title" content="SchoolLink: get paid to help kids learn">
 <meta property="og:description" content="Paid classroom aide jobs for college students near Redlands, Riverside and San Bernardino. Free for students.">
@@ -18,6 +18,7 @@
 <link rel="preload" href="assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/hero.css">
 <link rel="stylesheet" href="css/classroom.css">
 <link rel="stylesheet" href="css/need.css">
 <link rel="stylesheet" href="css/students.css">
@@ -26,18 +27,22 @@
 <link rel="stylesheet" href="css/finale.css">
 <script>document.documentElement.classList.add('js')</script>
 <script type="importmap">{"imports":{"three":"./assets/vendor/three.module.min.js"}}</script>
+<script type="module" src="js/flow.js"></script>
 <script type="module" src="js/site.js"></script>
+<script type="module" src="js/world.js"></script>
 <script type="module" src="js/classroom.js"></script>
 <script type="module" src="js/students.js"></script>
 <script type="module" src="js/districts.js"></script>
 <script type="module" src="js/finale.js"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#day">Skip to content</a>
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
 
 <header class="top">
   <div class="wrap">
-    <a class="logo" href="#main"><svg viewBox="0 0 60 70" aria-hidden="true" focusable="false"><path class="logo-legs" d="M18 26v14M42 26v14M16 46l-5 19M44 46l5 19" fill="none" stroke-width="5" stroke-linecap="round"/><rect x="9" y="5" width="42" height="24" rx="6" fill="#ffc93c"/><rect x="7" y="38" width="46" height="10" rx="5" fill="#ffc93c"/></svg> SchoolLink</a>
+    <a class="logo" href="#top"><svg viewBox="0 0 60 70" aria-hidden="true" focusable="false"><path class="logo-legs" d="M18 26v14M42 26v14M16 46l-5 19M44 46l5 19" fill="none" stroke-width="5" stroke-linecap="round"/><rect x="9" y="5" width="42" height="24" rx="6" fill="#ffc93c"/><rect x="7" y="38" width="46" height="10" rx="5" fill="#ffc93c"/></svg> SchoolLink</a>
     <nav class="top-links" id="top-links" aria-label="Main">
       <a href="#students">For students</a>
       <a href="#how">How it works</a>
@@ -52,15 +57,46 @@
 
 <main id="main">
 
-<section class="hero on-blue" aria-labelledby="hero-title">
-  <div class="wrap">
-    <div class="hero-text">
-      <h1 id="hero-title">Get paid to help kids learn.</h1>
-      <p class="lede">SchoolLink helps college students find paid classroom aide jobs at local school districts. It’s free for students.</p>
-      <div class="hero-actions">
-        <a class="btn yellow" href="https://docs.google.com/forms/d/e/1FAIpQLSe8dDav5uXEb0Ac6SUZpH6BnjQTa450ojxPFVRe2us-tpG50Q/viewform">Sign up as a student</a>
-        <a class="btn line" href="#districts">I hire for a district</a>
+<section class="hero" id="top" data-field="#cfe5ff">
+  <div class="hero-open">
+    <div class="wrap">
+      <h1>
+        <span class="hero-line"><span class="hero-first"><span class="hero-word" data-perch="pack">Get</span> <span class="hero-word" data-perch="chair">paid</span></span> <span class="hero-word">to</span></span>
+        <span class="hero-line"><span class="hero-turn">help</span> <span class="hero-word">kids</span> <span class="hero-word" data-perch="board">learn.</span></span>
+      </h1>
+      <div class="hero-foot">
+        <p class="lede">SchoolLink helps college students find paid classroom aide jobs at local school districts. It’s free for students.</p>
+        <div class="hero-actions">
+          <a class="btn" href="https://docs.google.com/forms/d/e/1FAIpQLSe8dDav5uXEb0Ac6SUZpH6BnjQTa450ojxPFVRe2us-tpG50Q/viewform">Sign up as a student</a>
+          <a class="btn line" href="#districts">I hire for a district</a>
+        </div>
       </div>
+    </div>
+  </div>
+  <div class="hero-stage">
+    <div class="slot" data-slot="build" aria-hidden="true"></div>
+    <ol class="hero-steps" role="list">
+      <li class="hero-step">
+        <h2>You sign up</h2>
+        <p>One short form. You need time free during the school day, and you want to work with kids.</p>
+      </li>
+      <li class="hero-step">
+        <h2>We get you ready</h2>
+        <p>Piece by piece: your units, test practice, TB result and two references, before you meet anyone.</p>
+      </li>
+      <li class="hero-step">
+        <h2>The district hires you</h2>
+        <p>It interviews you and makes the choice. Then the classroom door opens.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<section class="day" id="day" data-field="#17408b" data-tone="dark" aria-labelledby="day-title">
+  <div class="wrap">
+    <div class="day-text">
+      <h2 id="day-title">This is a day as an aide.</h2>
+      <p class="lede">Drag the clock, or play the whole day. The aide is the one in yellow.</p>
     </div>
 <div class="classroom" data-classroom>
   <div class="classroom-stage">
@@ -94,7 +130,7 @@
   </div>
 </section>
 
-<section class="need band" id="need" aria-labelledby="need-title">
+<section class="need band" id="need" data-field="#ffcdc0" aria-labelledby="need-title">
   <!-- One chair, drawn once. The "how" section uses it too. -->
   <svg class="need-defs" width="0" height="0" aria-hidden="true" focusable="false">
     <symbol id="need-chair" viewBox="0 0 120 140">
@@ -113,8 +149,11 @@
   </svg>
 
   <div class="wrap need-wrap need-head">
-    <h2 id="need-title">In two days in December, we counted 43 aide job postings nearby.</h2>
-    <p class="lede">Each empty chair is one posting. When an aide job is empty, the teacher covers two roles, and the students who need the most help get less of it.</p>
+    <div>
+      <h2 id="need-title">In two days in December, we counted 43 aide job postings nearby.</h2>
+      <p class="lede">Each empty chair is one posting. When an aide job is empty, the teacher covers two roles, and the students who need the most help get less of it.</p>
+    </div>
+    <div class="slot" data-slot="count" aria-hidden="true"></div>
   </div>
 
   <ul class="need-floor" role="list">
@@ -223,11 +262,14 @@
   </div>
 </section>
 
-<section class="students band" id="students" aria-labelledby="students-title">
+<section class="students band" id="students" data-field="#ffe9b0" aria-labelledby="students-title">
   <div class="wrap">
-    <div class="section-head">
-      <h2 id="students-title">Does an aide job fit your week?</h2>
-      <p class="lede">Aide shifts usually run during the school day, so your class schedule matters most.</p>
+    <div class="students-open">
+      <div>
+        <h2 id="students-title">Does an aide job fit your week?</h2>
+        <p class="lede">Aide shifts usually run during the school day, so your class schedule matters most.</p>
+      </div>
+      <div class="slot" data-slot="week" aria-hidden="true"></div>
     </div>
 
     <!-- Shown only when the script cannot run. students.js hides this and reveals the tool. -->
@@ -334,84 +376,64 @@
   </div>
 </section>
 
-<section class="how band" id="how" aria-labelledby="how-title">
+<section class="how" id="how" data-field="#b9ecd6" aria-labelledby="how-title">
   <div class="wrap how-head">
     <h2 id="how-title">The district does the hiring. We do the legwork first.</h2>
-    <p class="lede">Follow the yellow road from sign-up form to classroom. The lane it runs through shows whose turn it is.</p>
+    <p class="lede">Six stops, from sign-up form to classroom. The label shows whose move it is.</p>
   </div>
-
-  <div class="how-map">
-    <!-- Lane names for the wide layout. Every step also names who does it. -->
-    <div class="how-lanes" aria-hidden="true">
-      <p class="how-lane how-lane-you"><span>You, the student</span></p>
-      <p class="how-lane how-lane-us"><span>SchoolLink</span></p>
-      <p class="how-lane how-lane-district"><span>The district</span></p>
-    </div>
-
-    <div class="how-route">
-      <svg class="how-road" viewBox="0 0 1344 840" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <path class="how-road-edge" d="M24 85H150Q174 85 174 109V341Q174 365 198 365H390Q414 365 414 341V109Q414 85 438 85H630Q654 85 654 109V341Q654 365 678 365H850Q874 365 874 389V621Q874 645 898 645H1310"/>
-        <path class="how-road-fill" d="M24 85H150Q174 85 174 109V341Q174 365 198 365H390Q414 365 414 341V109Q414 85 438 85H630Q654 85 654 109V341Q654 365 678 365H850Q874 365 874 389V621Q874 645 898 645H1310"/>
-      </svg>
-
+  <div class="how-trip">
+    <div class="how-stage wrap">
       <ol class="how-steps" role="list">
-        <li class="how-step how-step-1 how-you">
-          <span class="how-num">1</span>
-          <div class="how-text">
+        <li class="how-step how-you is-now">
+          <h3>Sign up</h3>
+          <div class="how-more"><div>
             <p class="how-who">You, the student</p>
-            <h3>Sign up</h3>
             <p>You fill in a short form.</p>
-          </div>
+          </div></div>
         </li>
-        <li class="how-step how-step-2 how-us">
-          <span class="how-num">2</span>
-          <div class="how-text">
+        <li class="how-step how-us">
+          <h3>We get to know you</h3>
+          <div class="how-more"><div>
             <p class="how-who">SchoolLink</p>
-            <h3>We get to know you</h3>
             <p>We check your college units or test readiness, interview you and call two references.</p>
-          </div>
+          </div></div>
         </li>
-        <li class="how-step how-step-3">
-          <span class="how-num">3</span>
-          <div class="how-text how-you">
+        <li class="how-step how-you">
+          <h3>Get ready together</h3>
+          <div class="how-more"><div>
             <p class="how-who">You, with SchoolLink</p>
-            <h3>Get ready together</h3>
-            <p>You practice for the district’s test and gather your transcripts and TB result.</p>
-          </div>
-          <div class="how-text how-us how-help">
-            <p>We help you with the practice and the paperwork.</p>
-          </div>
+            <p>You practice for the district’s test and gather your transcripts and TB result. We help you with the practice and the paperwork.</p>
+          </div></div>
         </li>
-        <li class="how-step how-step-4 how-us">
-          <span class="how-num">4</span>
-          <div class="how-text">
+        <li class="how-step how-us">
+          <h3>We refer you</h3>
+          <div class="how-more"><div>
             <p class="how-who">SchoolLink</p>
-            <h3>We refer you</h3>
             <p>We send the district a short list for a specific opening. You’re on it only if you say OK.</p>
-          </div>
+          </div></div>
         </li>
-        <li class="how-step how-step-5 how-district">
-          <span class="how-num">5</span>
-          <div class="how-text">
+        <li class="how-step how-district">
+          <h3>The district hires you</h3>
+          <div class="how-more"><div>
             <p class="how-who">The district</p>
-            <h3>The district hires you</h3>
             <p>It interviews you, handles fingerprinting and hires you as its own employee.</p>
-          </div>
-          <svg class="how-chair" viewBox="0 0 120 140" aria-hidden="true" focusable="false"><use href="#need-chair"/></svg>
+          </div></div>
         </li>
-        <li class="how-step how-step-6 how-us">
-          <div class="how-text">
+        <li class="how-step how-us">
+          <h3>Then we check in</h3>
+          <div class="how-more"><div>
             <p class="how-who">SchoolLink</p>
-            <h3>Then we check in</h3>
             <p>We ask how it’s going at 2&nbsp;weeks and at 60&nbsp;days.</p>
-          </div>
+          </div></div>
         </li>
       </ol>
+      <div class="slot" data-slot="road" aria-hidden="true"></div>
     </div>
   </div>
 </section>
 
-<section class="districts band on-blue" id="districts" aria-labelledby="districts-title">
+<section class="districts band" id="districts" data-field="#17408b" data-tone="dark" aria-labelledby="districts-title">
+  <div class="slot districts-bus" data-slot="bus" aria-hidden="true"></div>
   <div class="wrap">
     <div class="section-head">
       <h2 id="districts-title">Meet aides who are ready before the interview.</h2>
@@ -622,9 +644,12 @@
   </div>
 </section>
 
-<section class="about band" id="about" aria-labelledby="about-title">
+<section class="about band" id="about" data-field="#ffcdc0" aria-labelledby="about-title">
   <div class="wrap">
-    <h2 id="about-title">Two students started this.</h2>
+    <div class="about-open">
+      <h2 id="about-title">Two students started this.</h2>
+      <div class="slot" data-slot="ruler" aria-hidden="true"></div>
+    </div>
     <div class="about-body">
       <p class="lede">An aide is often the adult who sits beside the child who is falling behind. Nearby, college students want paid work that fits around class, and future teachers need time in real classrooms. Many don’t know these jobs exist, or what it takes to qualify.</p>
       <p class="lede">SchoolLink connects them. We’re based near Redlands, California, and we’re new: we are signing up our first students and looking for our first district.</p>
@@ -636,9 +661,12 @@
   </div>
 </section>
 
-<section class="questions band" id="questions" aria-labelledby="questions-title">
+<section class="questions band" id="questions" data-field="#dfe7f5" aria-labelledby="questions-title">
   <div class="wrap">
-    <h2 id="questions-title">Questions people ask</h2>
+    <div class="questions-side">
+      <h2 id="questions-title">Questions people ask</h2>
+      <div class="slot" data-slot="ask" aria-hidden="true"></div>
+    </div>
     <div>
       <div class="faq">
         <h3>Students</h3>
@@ -690,7 +718,7 @@
   </div>
 </section>
 
-<section class="privacy band" id="privacy" aria-labelledby="privacy-title">
+<section class="privacy band" id="privacy" data-field="#ffffff" aria-labelledby="privacy-title">
   <div class="wrap">
     <h2 id="privacy-title">Privacy, in plain words</h2>
     <div class="privacy-body">
@@ -701,7 +729,7 @@
   </div>
 </section>
 
-<section class="finale on-blue" id="join">
+<section class="finale on-blue" id="join" data-field="#0f2c61" data-tone="dark">
   <div class="finale-stage">
     <img class="finale-still" src="assets/finale.jpg" width="1920" height="1200" loading="lazy" decoding="async" alt="">
     <canvas class="finale-canvas" aria-hidden="true"></canvas>
@@ -723,7 +751,7 @@
 
 <footer class="foot on-blue">
   <div class="wrap">
-    <a class="logo" href="#main" style="text-decoration:none"><svg viewBox="0 0 60 70" aria-hidden="true" focusable="false"><path class="logo-legs" d="M18 26v14M42 26v14M16 46l-5 19M44 46l5 19" fill="none" stroke-width="5" stroke-linecap="round"/><rect x="9" y="5" width="42" height="24" rx="6" fill="#ffc93c"/><rect x="7" y="38" width="46" height="10" rx="5" fill="#ffc93c"/></svg> SchoolLink</a>
+    <a class="logo" href="#top" style="text-decoration:none"><svg viewBox="0 0 60 70" aria-hidden="true" focusable="false"><path class="logo-legs" d="M18 26v14M42 26v14M16 46l-5 19M44 46l5 19" fill="none" stroke-width="5" stroke-linecap="round"/><rect x="9" y="5" width="42" height="24" rx="6" fill="#ffc93c"/><rect x="7" y="38" width="46" height="10" rx="5" fill="#ffc93c"/></svg> SchoolLink</a>
     <nav aria-label="Footer">
       <ul>
         <li><a href="https://docs.google.com/forms/d/e/1FAIpQLSe8dDav5uXEb0Ac6SUZpH6BnjQTa450ojxPFVRe2us-tpG50Q/viewform">Student sign-up</a></li>

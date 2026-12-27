@@ -1,6 +1,6 @@
 /* Closing artwork: 43 chairs settle into a classroom as you scroll.
    Without JS or WebGL this is one viewport with the final frame as a still. */
-.finale{position:relative;background:var(--blue-deep)}
+.finale{position:relative;background:var(--blue-deep);color:var(--white)}
 .finale-stage{position:relative;min-height:100svh;overflow:hidden;isolation:isolate}
 .finale-still,.finale-canvas{position:absolute;inset:0;z-index:-1;width:100%;height:100%;max-width:none}
 .finale-still{object-fit:cover;object-position:62% 100%}
