@@ -8,5 +8,8 @@
 !/css/
 !/js/
 !/classroom-aide-jobs/
+!/privacy/
+!/terms/
+!/safety/
 .*
 *.map

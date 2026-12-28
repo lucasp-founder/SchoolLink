@@ -289,8 +289,8 @@ function needs({ diploma, units, checks }) {
   if (units === 'met') list.push(['College units: you meet the usual rule', 'Your transcripts will show it.']);
   if (units === 'under') list.push(["College units: you would take the district's test", 'SchoolLink helps you practice for it.']);
   if (units === 'unsure') list.push(['College units: check your transcript', "With fewer than 48 units and no AA, you would take the district's test. SchoolLink helps you practice for it."]);
-  if (checks === 'yes') list.push(['Fingerprints and TB test: fine', 'SchoolLink helps you gather the TB result. The district runs the fingerprint check.']);
-  if (checks === 'questions') list.push(['Fingerprints and TB test: ask us', 'You can sign up and ask before you do either one. The district runs the fingerprint check.']);
+  if (checks === 'yes') list.push(['Fingerprints and TB test: later', 'Both come after a job offer. The results go to the district, not to SchoolLink.']);
+  if (checks === 'questions') list.push(['Fingerprints and TB test: ask us', 'You can sign up and ask before you do either one. Both come after a job offer, and the results go to the district.']);
   if (list.length === 0) list.push(['What would you still need?', 'Answer the three quick questions to find out.']);
   return list;
 }
