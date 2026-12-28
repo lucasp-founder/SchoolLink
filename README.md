@@ -10,14 +10,14 @@ Then visit http://localhost:8000.
 
 The site is set up for Cloudflare Workers static assets (`wrangler.jsonc`).
 
-1. Buy `schoollink.work` in the Cloudflare account that will host the site, and wait until it shows as active. Turn on two-step sign-in for that account.
-2. Contact email: apply the change that puts it in `index.html` (`data-contact-email`, the note for people without JavaScript, and the privacy section). It is kept out of this public code until the site opens.
-3. In the SSL/TLS settings turn on "Always Use HTTPS". In DNS settings turn on DNSSEC.
-4. In `index.html`, change "These rules take effect the day the site opens" to "These rules took effect on" and the date.
-5. From this folder run `npx wrangler deploy`, signed in to that account. This uploads the site and connects the domain.
-6. For `www`: add a proxied `A` record named `www` pointing to `192.0.2.0`, and a redirect rule from `http*://www.schoollink.work/*` to `https://schoollink.work/${2}` (301, keep the query string).
+1. `schoollink.work` is active in the Cloudflare account that hosts the site. Keep two-step sign-in on for that account.
+2. The contact email is in `index.html` in three places: `data-contact-email`, the note for people without JavaScript, and the privacy section. Change all of them together.
+3. In the SSL/TLS settings "Always Use HTTPS" is on. In DNS settings DNSSEC is on.
+4. In Cloudflare, under Workers & Pages, connect this GitHub repository with the name `schoollink`, no build command, and `npx wrangler deploy` as the deploy command. That uploads the site and connects the domain. After that, every push to the main branch goes live by itself.
+5. Once it is live, change "These rules take effect the day the site opens" in `index.html` to "These rules took effect on" and the date.
+6. `www` has a proxied `A` record pointing to `192.0.2.0` (a placeholder) and a 301 redirect rule to `https://schoollink.work`.
 7. Check: `curl -I http://schoollink.work/` should answer 301 to `https://`. `curl -I https://schoollink.work/` should show the headers from `_headers` and no `set-cookie`, because the page says it has no cookies. Leave Web Analytics and Bot Fight Mode off for the same reason.
-8. The domain sends and receives no mail, so say so in DNS, which makes it hard for others to send mail as it: a `TXT` record named `@` with `v=spf1 -all`, and a `TXT` record named `_dmarc` with `v=DMARC1; p=reject`. Change both first if the domain ever gets its own mailbox.
+8. The domain sends no mail, and DNS says so, which makes it hard for others to send mail as it: a `TXT` record named `@` with `v=spf1 -all`, and a `TXT` record named `_dmarc` with `v=DMARC1; p=reject`. Change both first if the domain ever gets its own mailbox.
 9. Let AI tools read the site: in Security > Settings, filter by Bot traffic and open the AI crawler policies. Search and Agent should be on Allow. Then check that `https://schoollink.work/robots.txt` doesn't block `OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`, `Bingbot` or `Googlebot`.
 10. Add the site to Google Search Console and Bing Webmaster Tools (both free), proving ownership with a DNS record so no tag goes on the page. Submit `https://schoollink.work/sitemap.xml` in both.
 
