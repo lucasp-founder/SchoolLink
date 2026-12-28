@@ -1,8 +1,9 @@
 {
-  // Static site, no Worker code. "npx wrangler deploy" uploads this folder.
+  // Static site, no Worker code. "npx wrangler deploy" uploads this folder and connects the domain.
   "name": "schoollink",
   "compatibility_date": "2026-12-17",
   "workers_dev": false,
   "preview_urls": false,
+  "routes": [{ "pattern": "schoollink.work", "custom_domain": true }],
   "assets": { "directory": "./", "not_found_handling": "404-page" }
 }
