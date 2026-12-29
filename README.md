@@ -30,6 +30,7 @@ The site is set up for Cloudflare Workers static assets (`wrangler.jsonc`).
 - `worker/index.js`: receives the district form and emails it. It keeps nothing. Test it with `npx wrangler dev`
 - `css/hire.css`: the district opening with the bus, used on both pages
 - `classroom-aide-jobs/index.html`: the guide to local aide jobs, written so search engines and AI tools can quote it. It has facts with dates, so recheck the postings, pay and "Checked" date every few months. Styled by `css/guide.css`
+- Student guides: the marketing agent (the `survival-agent` repository) publishes them at https://survival-agent-pssy.onrender.com/blog. The site links to that list, not to single guides, so new ones need no change here. If the address changes, change it in `index.html` (two places), `classroom-aide-jobs/index.html` and `privacy/index.html`
 - `privacy/index.html`, `terms/index.html`, `safety/index.html`: the full privacy policy, the terms, and the safety and fair hiring page, styled by `css/guide.css`. They are promises, so change the way SchoolLink works and the page together. The privacy answers in `index.html` and the note by the district form have to agree with them
 - `js/world.js`: the 3D canvas behind the whole page, and the opening where the board is built
 - `js/friends.js`: the three characters. Backpack is the student, Chair is SchoolLink and the open job, Clipboard is the district
@@ -45,4 +46,4 @@ The site is set up for Cloudflare Workers static assets (`wrangler.jsonc`).
 
 Without WebGL the page drops the 3D scenes. With reduced motion set, the characters hold still and nothing pins.
 
-The district form is the only thing the site sends anywhere. Student sign-ups go to the Google Form.
+The district form is the only thing the site sends anywhere. Student sign-ups go to the Google Form, or to the guides site’s own form for people who sign up there.
