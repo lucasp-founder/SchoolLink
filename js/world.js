@@ -555,6 +555,7 @@ function start(canvas) {
       s.on = r.width > 1 && r.height > 1;
       if (!s.on) continue;
       s.w = r.width; s.h = r.height; s.k = Math.min(r.width, r.height) / 10; s.cx = r.left + r.width / 2 - W / 2; s.cy = H / 2 - (r.top + r.height / 2);
+      if (s.name === 'road' && W >= 900) s.k *= 1 - 0.68 * smooth(span(H - r.bottom, 0, H * 0.5));   // the planet shrinks away as it leaves, clear of the bus below
       let top = r.top, pinned = 0;
       if (s.pin) { const pr = s.pin.getBoundingClientRect(), box = s.pin.parentElement.getBoundingClientRect(); pinned = Math.max(0, box.height - pr.height); top = box.top + (r.top - pr.top); if (pr.top <= box.top + 0.5) top = r.top; }
       s.build = s.name === 'build';
@@ -646,10 +647,10 @@ function start(canvas) {
     const hop = Math.min(0.42, (H * 0.42) / len), e1 = span(q, 0, hop), e2 = span(q, 1 - hop, 1), side = edge(i, a, b);
     const base = mix(A, B, q), out = smooth(e1), back = smooth(e2), tuck = Math.min(smooth((e1 - 0.35) / 0.5), 1 - smooth((e2 - 0.15) / 0.5));
     const turns = Math.max(1, Math.round((len * (1 - hop)) / (Math.PI * side.size * 0.86)));
-    const ledge = side.y * out * (1 - back);
+    const ledge = side.y * out * (1 - back), level = lerp(A.y, B.y, smooth(span(q, hop * 0.7, 1 - hop * 0.7)));   // they change height only out at the edge
     return {
       ...base, x: lerp(lerp(A.x, side.x, out), B.x, back), z: lerp(lerp(A.z, 0, out), B.z, back), s: lerp(lerp(A.s, side.size, out), B.s, back),
-      y: base.y + ledge + (bell(e1) * Math.min(150, A.s * 0.8) + bell(e2) * Math.min(150, B.s * 0.8)),
+      y: level + ledge + (W < 860 ? 0.3 : 1) * (bell(e1) * Math.min(150, A.s * 0.8) + bell(e2) * Math.min(150, B.s * 0.8)),
       roll: side.dir * TAU * turns * span(q, hop * 0.3, 1 - hop * 0.12), tuck, air: Math.max(bell(e1), bell(e2)) * 0.8, stride: 0, reach: 0, look: null,
       rotY: lerp(lerp(A.rotY || 0, 0, out), B.rotY || 0, back), lean: 0, tilt: lerp(lerp(A.tilt || 0, 0, out), B.tilt || 0, back), mood: e1 > 0 && e2 < 0.6 ? 'surprised' : 'happy', armL: undefined, armR: undefined,
       shade: Math.max(1 - out, back) * (1 - tuck), squash: 1 + 0.1 * bell(e1) - 0.2 * bell((q - 0.97) / 0.03) * (q > 0.97 ? 1 : 0),
