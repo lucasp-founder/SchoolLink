@@ -307,7 +307,7 @@ function bus(kit) {
   const stop = holder(car, 1.95, 2.6, 1.3); part().rod([0, 0, 0], [0, 0, 0.5], 0.07, INK).add(new THREE.CylinderGeometry(0.62, 0.62, 0.12, 8), CORAL, [0, 0, 0.6], [PI / 2, PI / 8, 0]).mesh(stop);
   const word = decal(1.1, 0.5, lettering(1.1, 0.5, (g) => { g.fillStyle = "#14213d"; g.font = face(0.36); g.fillText("Stop", 0.55, 0.26); })); word.position.z = 0.67; stop.add(word);
   const dust = part().ball(0.4, SKY, [0, 0, 0]).many(root, 6);
-  const X = (p) => lerp(-22, 0.4, 1 - (1 - seg(p, 0.08, 0.46)) ** 2.4), drive = (p) => 1 - seg(p, 0.36, 0.46);
+  const X = (p) => lerp(-22, 0.4, 1 - (1 - seg(p, -0.1, 0.42)) ** 2.4), drive = (p) => 1 - seg(p, 0.36, 0.46);
   const bob = (p, t) => abs(sin(X(p) * 2.1)) * 0.09 * drive(p) + sin(t * 9) * 0.008;
   const nose = (p) => -0.045 * bump(p, 0.36, 0.5);
   const ride = (x, y, z, s, mood, arms) => (p, t) => { const m = nose(p); return withArms(seat(X(p) + x - y * m, y + bob(p, t) + x * m + hop(p, 0.45, 0.52, 0.5), z, s, 0.2, m - 0.08 * drive(p), p < 0.42 ? "surprised" : mood), ...(p < 0.42 ? [2.6, 2.6] : arms(t))); };
