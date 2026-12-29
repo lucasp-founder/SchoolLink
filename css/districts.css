@@ -1,10 +1,6 @@
-/* District section: the bus, one paper summary, split of duties, terms, request builder */
+/* The districts page: price, comparison, request form, paper summary */
 .districts [hidden]{display:none!important}
-.districts .districts-bus{min-height:0;height:clamp(300px,42vw,600px);margin-bottom:clamp(20px,3vw,48px)}
-.districts .section-head{max-width:none}
-.districts .section-head h2{max-width:14ch}
-@media (min-width:900px){.districts .section-head{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 64px}.districts .section-head h2{grid-column:1/-1}}
-.districts h4{margin:0;font:800 clamp(24px,2.4vw,32px)/1.1 var(--display);letter-spacing:-.02em}
+.districts .request-panel h3{font:800 clamp(24px,2.4vw,32px)/1.1 var(--display);letter-spacing:-.02em}
 .districts .part-title{font-size:clamp(28px,3.4vw,44px);line-height:1.04;letter-spacing:-.026em}
 
 /* The candidate summary */
@@ -45,15 +41,6 @@
   .districts .sheet-row:nth-child(even) .check::after{right:auto;left:calc(100% + var(--gap) + 3px)}
 }
 
-/* Who handles what */
-.districts .split-block,.districts .terms-block,.districts .request{margin-top:var(--band)}
-.districts .split{display:grid;margin-top:32px;border-radius:var(--r-lg);overflow:hidden}
-.districts .split-side{padding:clamp(24px,4vw,52px)}
-.districts .split-us{background:var(--white);color:var(--ink)}
-.districts .split-you{background:var(--coral);color:var(--ink)}
-.districts .split-side ul{margin-top:18px}
-.districts .split-side li{padding:12px 0;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent);font-size:clamp(17px,1.5vw,20px);line-height:1.35}
-
 /* Terms */
 .districts .terms{margin-top:32px;border-bottom:1px solid currentColor}
 .districts .terms>div{display:grid;gap:10px;padding:24px 0 26px;border-top:1px solid currentColor}
@@ -78,7 +65,7 @@
 .districts .error{margin-top:6px;color:#a3201a;font-size:15.5px;font-weight:600;line-height:1.4}
 .districts .request-actions{display:flex;flex-wrap:wrap;gap:12px}
 .districts .request-result{display:grid;gap:18px}
-.districts .request-result h4:focus{outline:none}
+.districts .request-panel h3:focus{outline:none}
 .districts .request-where{overflow-wrap:anywhere}
 .districts .request-message{padding:20px;border-radius:var(--r-sm);background:var(--sky);white-space:pre-wrap;overflow-wrap:anywhere}
 .districts .request-status{min-height:1.55em;font-weight:600}
@@ -91,9 +78,40 @@
   .districts .request-form>:not(.half){grid-column:1/-1}
 }
 @media (min-width:760px){
-  .districts .split{grid-template-columns:1fr 1fr}
   .districts .terms>div{grid-template-columns:5fr 6fr;gap:48px;padding:30px 0 32px}
 }
 @media (min-width:1000px){
   .districts .request{grid-template-columns:4fr 7fr;gap:64px}
+}
+
+.districts .request-sent{display:grid;gap:18px}
+.districts .request-reply{overflow-wrap:anywhere}
+.districts .request-trap{position:absolute;left:-9999px}
+.districts .request-form .btn[disabled]{opacity:.6;cursor:default}
+
+/* Price */
+.districts .prices{display:grid;gap:16px;margin-top:32px}
+.districts .price{padding:clamp(22px,3vw,40px);border-radius:var(--r-lg);background:var(--white)}
+.districts .price-intro{background:var(--yellow)}
+.districts .price-amount{font:800 clamp(56px,7vw,104px)/.95 var(--display);letter-spacing:-.045em}
+.districts .price p+p{margin-top:12px;font-size:clamp(17px,1.5vw,20px)}
+.districts .terms+.note{margin-top:20px}
+@media (min-width:700px){.districts .prices{grid-template-columns:1fr 1fr}}
+
+/* Comparison: a table on wide screens, one block per question on phones */
+.districts .compare{width:100%;margin:32px 0 16px;border-collapse:collapse;text-align:left;font-size:clamp(17px,1.4vw,19px);line-height:1.4}
+.districts .compare :is(th,td){padding:18px 24px;vertical-align:top;border-top:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.districts .compare thead :is(th,td){border-top:0;font:800 clamp(21px,2vw,28px)/1.1 var(--display);letter-spacing:-.02em}
+.districts .compare tbody th{padding-left:0;width:24%;font-weight:650}
+.districts .compare :is(td,th):nth-child(2){background:var(--white)}
+.districts .compare tbody td:nth-child(2){font-weight:600}
+.districts .compare thead th:nth-child(2){border-radius:var(--r-lg) var(--r-lg) 0 0}
+.districts .compare tbody tr:last-child td:nth-child(2){border-radius:0 0 var(--r-lg) var(--r-lg)}
+@media (max-width:699px){
+  .districts .compare thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .districts .compare :is(table,tbody,tr,th,td){display:block;width:auto}
+  .districts .compare tr{padding-block:18px;border-top:1px solid currentColor}
+  .districts .compare tbody th{padding:0 0 10px;border:0;font:800 21px/1.15 var(--display)}
+  .districts .compare tbody td:nth-child(n){padding:10px 14px;border:0;border-radius:var(--r-sm)}
+  .districts .compare td::before{content:attr(data-who);display:block;font-size:14.5px;font-weight:650}
 }

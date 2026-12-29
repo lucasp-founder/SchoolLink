@@ -18,7 +18,7 @@
   --r-lg:28px;           /* large panels only */
   --r-sm:10px;           /* controls */
   --gut:clamp(16px,4vw,48px);
-  --band:clamp(88px,12vw,190px);
+  --band:clamp(60px,7.5vw,120px);
 }
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-padding-top:84px;background:var(--field);-webkit-text-size-adjust:100%}

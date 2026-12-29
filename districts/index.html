@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en" data-contact-email="lucas.celga@gmail.com">
+<!-- data-contact-email: the address the form falls back to if sending fails. The form's own destination is in worker/index.js and wrangler.jsonc. -->
+<head>
+<meta charset="utf-8">
+<title>Hire classroom aides in the Inland Empire | SchoolLink for districts</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="College students prepared for classroom aide jobs near Redlands, Riverside and San Bernardino. You hire them as your own employees and pay one flat fee when an aide starts.">
+<meta name="theme-color" content="#17408b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SchoolLink for districts">
+<meta property="og:description" content="Prepared college students for your aide openings. You hire them, and pay one flat fee when an aide starts.">
+<meta property="og:url" content="https://schoollink.work/districts/">
+<meta property="og:site_name" content="SchoolLink">
+<meta property="og:image" content="https://schoollink.work/assets/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://schoollink.work/districts/">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/bricolage-grotesque.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/css/base.css">
+<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="/css/districts.css">
+<link rel="stylesheet" href="/css/hire.css">
+<script src="/js/start.js"></script>
+<script type="module" src="/js/flow.js"></script>
+<script type="module" src="/js/site.js"></script>
+<script type="module" src="/js/world.js"></script>
+<script type="module" src="/js/districts.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="world" aria-hidden="true"></canvas>
+<div class="wipe" aria-hidden="true"><i></i><i></i><i></i></div>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="/"><svg viewBox="0 0 60 70" aria-hidden="true" focusable="false"><path class="logo-legs" d="M18 26v14M42 26v14M16 46l-5 19M44 46l5 19" fill="none" stroke-width="5" stroke-linecap="round"/><rect x="9" y="5" width="42" height="24" rx="6" fill="#ffc93c"/><rect x="7" y="38" width="46" height="10" rx="5" fill="#ffc93c"/></svg> SchoolLink</a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="top-links">Menu</button>
+    <nav class="top-links" id="top-links" aria-label="Main">
+      <a href="#price">Price</a>
+      <a href="#compare">Compare</a>
+      <a href="#sample">Sample candidate</a>
+      <a href="#questions">Questions</a>
+      <a href="/">For students</a>
+    </nav>
+    <a class="btn yellow" href="#request">Contact</a>
+  </div>
+</header>
+
+<main id="main" class="districts">
+
+<section class="hire hire-open" id="top" data-field="#17408b" data-tone="dark">
+  <div class="wrap">
+    <div class="hire-text">
+      <h1>Meet aides who are ready before the interview.</h1>
+      <p class="lede">SchoolLink prepares college students for classroom aide jobs, including special education and bilingual roles. You interview them, hire them as your own employees, and pay one flat fee only when an aide starts.</p>
+      <div class="hire-actions">
+        <a class="btn yellow" href="#request">Tell us about an opening</a>
+        <a class="btn line" href="#price">See the price</a>
+      </div>
+      <p class="note">We’re new and looking for our first district.</p>
+    </div>
+    <div class="slot" data-slot="bus" aria-hidden="true"></div>
+  </div>
+</section>
+
+<section class="band" id="price" data-field="#cfe5ff" aria-labelledby="price-title">
+  <div class="wrap">
+    <h2 class="part-title" id="price-title">One flat fee for each aide</h2>
+    <div class="prices">
+      <div class="price price-intro"><p class="price-amount">$1,500</p><p>each, for your first three hires with us</p></div>
+      <div class="price"><p class="price-amount">$2,500</p><p>each, after that</p></div>
+    </div>
+    <dl class="terms">
+      <div><dt>You pay when an aide starts.</dt><dd>If nobody starts, you owe nothing.</dd></div>
+      <div><dt>If they leave in the first 90 days, we replace them free.</dt><dd>We find you another candidate at no extra charge. This is a replacement, not a refund.</dd></div>
+      <div><dt>If you hire from ranked test lists, we work with that.</dt><dd>We prepare students to apply and score well. Your list decides who is hired, so we can’t promise a specific person.</dd></div>
+    </dl>
+    <p class="note">These prices are for aide jobs that run the full school year. For a substitute pool, ask us. Everything goes in a written agreement before we start.</p>
+  </div>
+</section>
+
+<section class="band" id="compare" data-field="#ffe9b0" aria-labelledby="compare-title">
+  <div class="wrap">
+    <h2 class="part-title" id="compare-title">How this differs from a staffing agency</h2>
+    <table class="compare" role="table">
+      <thead role="rowgroup"><tr role="row"><td role="cell"></td><th role="columnheader" scope="col">SchoolLink</th><th role="columnheader" scope="col">A typical staffing agency</th></tr></thead>
+      <tbody role="rowgroup">
+        <tr role="row"><th role="rowheader" scope="row">Who employs the aide</th><td role="cell" data-who="SchoolLink">You do, from day one</td><td role="cell" data-who="Agency">The agency</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">What you pay</th><td role="cell" data-who="SchoolLink">One flat fee, plus the wages and benefits you pay your own staff</td><td role="cell" data-who="Agency">An hourly rate for every hour worked</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Keeping the aide</th><td role="cell" data-who="SchoolLink">Nothing more to pay us</td><td role="cell" data-who="Agency">There may be a fee to hire them yourself</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Payroll and supervision</th><td role="cell" data-who="SchoolLink">You</td><td role="cell" data-who="Agency">The agency runs payroll, and your school directs the day</td></tr>
+        <tr role="row"><th role="rowheader" scope="row">Best for</th><td role="cell" data-who="SchoolLink">Openings you want to fill for the year</td><td role="cell" data-who="Agency">Short-term cover and last-minute absences</td></tr>
+      </tbody>
+    </table>
+    <p class="note">Agencies differ, so check the contract you have.</p>
+  </div>
+</section>
+
+<section class="band" id="ask" data-field="#17408b" data-tone="dark" aria-label="Tell us about an opening">
+  <div class="wrap">
+    <div class="request" id="request">
+      <div class="request-intro">
+        <h2 class="part-title">Tell us about an opening</h2>
+        <p class="lede needs-js">Fill this in and it goes straight to our inbox. We’ll reply to your work email.</p>
+      </div>
+
+      <div class="request-panel">
+        <div class="request-nojs">
+          <p><strong>The form needs JavaScript, which is off in this browser.</strong> Email <!--email_off--><a href="mailto:lucas.celga@gmail.com">lucas.celga@gmail.com</a><!--/email_off--> and include:</p>
+          <ul>
+            <li>Your district or school</li>
+            <li>Your name and work email</li>
+            <li>The role and how many openings you have</li>
+            <li>When you need someone to start</li>
+          </ul>
+        </div>
+
+        <form class="request-form" novalidate hidden>
+          <div class="field">
+            <label for="request-district">District or school</label>
+            <input id="request-district" name="district" type="text" autocomplete="organization" maxlength="120" required aria-describedby="request-district-error">
+            <p class="error" id="request-district-error" hidden></p>
+          </div>
+          <div class="field half">
+            <label for="request-name">Your name</label>
+            <input id="request-name" name="name" type="text" autocomplete="name" maxlength="100" required aria-describedby="request-name-error">
+            <p class="error" id="request-name-error" hidden></p>
+          </div>
+          <div class="field half">
+            <label for="request-email">Your work email</label>
+            <input id="request-email" name="email" type="email" autocomplete="email" maxlength="160" required aria-describedby="request-email-error">
+            <p class="error" id="request-email-error" hidden></p>
+          </div>
+          <div class="field half">
+            <label for="request-role">Role</label>
+            <select id="request-role" name="role" required aria-describedby="request-role-error">
+              <option value="">Choose a role</option>
+              <option>Instructional aide</option>
+              <option>Special education aide</option>
+              <option>Bilingual aide</option>
+              <option>Substitute aide</option>
+              <option>Other</option>
+            </select>
+            <p class="error" id="request-role-error" hidden></p>
+          </div>
+          <div class="field half">
+            <label for="request-openings">Number of openings</label>
+            <input id="request-openings" name="openings" type="text" inputmode="numeric" maxlength="4" required aria-describedby="request-openings-error">
+            <p class="error" id="request-openings-error" hidden></p>
+          </div>
+          <div class="field">
+            <label for="request-when">When you need someone <span>(optional)</span></label>
+            <input id="request-when" name="when" type="text" maxlength="100" aria-describedby="request-when-hint">
+            <p class="hint" id="request-when-hint">A month is fine, or “as soon as possible.”</p>
+          </div>
+          <div class="field">
+            <label for="request-notes">Notes <span>(optional)</span></label>
+            <textarea id="request-notes" name="notes" rows="4" maxlength="1000" aria-describedby="request-notes-hint request-notes-error"></textarea>
+            <p class="hint" id="request-notes-hint">Hours, school site, languages, or how you hire. Please leave out student information.</p>
+            <p class="error" id="request-notes-error" hidden></p>
+          </div>
+          <div class="request-trap" aria-hidden="true">
+            <label for="request-website">Leave this empty</label>
+            <input id="request-website" name="website" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <p class="note">We use this only to answer you. Read our <a href="/privacy/">privacy policy</a>.</p>
+          <div class="request-actions">
+            <button class="btn yellow" type="submit">Send</button>
+            <button class="btn line" type="button" data-action="reset">Start over</button>
+          </div>
+        </form>
+
+        <div class="request-sent" hidden>
+          <h3 tabindex="-1">Sent. Thank you.</h3>
+          <p class="request-reply"></p>
+          <div class="request-actions"><button class="btn line" type="button" data-action="reset">Send another</button></div>
+        </div>
+
+        <div class="request-result" hidden>
+          <h3 tabindex="-1">That didn’t send</h3>
+          <p class="request-where"></p>
+          <div class="request-message" id="request-message" role="group" aria-label="Your message" tabindex="0"></div>
+          <div class="request-actions">
+            <button class="btn yellow" type="button" data-action="copy">Copy message</button>
+            <a class="btn" data-action="mail" hidden>Open in your email app</a>
+            <button class="btn line" type="button" data-action="edit">Edit details</button>
+            <button class="btn line" type="button" data-action="reset">Start over</button>
+          </div>
+          <p class="request-status" role="status"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="sample" data-field="#b9ecd6" aria-label="Sample candidate">
+  <div class="wrap">
+    <div class="summary">
+      <div class="summary-intro">
+        <h2 class="part-title">One page for each candidate</h2>
+        <p>This is the page you would get for an opening. The notes explain how we check each item.</p>
+      </div>
+
+      <article class="sheet" aria-label="Sample candidate summary">
+        <p class="sheet-sample">Sample. Not a real student.</p>
+        <header class="sheet-head">
+          <svg class="sheet-chair" viewBox="0 0 80 96" aria-hidden="true" focusable="false">
+            <g fill="none" stroke="#14213d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M22 34v22M58 34v22M20 62l-6 28M60 62l6 28M27 64v18M53 64v18"/>
+            </g>
+            <rect x="12" y="6" width="56" height="32" rx="9" fill="#ffc93c"/>
+            <rect x="9" y="53" width="62" height="13" rx="6.5" fill="#ffc93c"/>
+          </svg>
+          <div>
+            <p class="sheet-name">Student name</p>
+            <p>Candidate summary from SchoolLink</p>
+          </div>
+        </header>
+
+        <dl class="sheet-rows">
+          <div class="sheet-row">
+            <dt>Opening</dt>
+            <dd>Special education aide, elementary school</dd>
+            <dd class="check"><span class="visually-hidden">How we check: </span>We start from your opening and confirm the student wants this role before you see their name.</dd>
+          </div>
+          <div class="sheet-row">
+            <dt>Units or test</dt>
+            <dd>52 semester units completed</dd>
+            <dd class="check"><span class="visually-hidden">How we check: </span>We count units on a transcript the student shows us, and we don’t keep a copy. If a student is short, this row shows their test practice instead.</dd>
+          </div>
+          <div class="sheet-row">
+            <dt>Transcripts</dt>
+            <dd>Requested, and the student will send them to you</dd>
+            <dd class="check"><span class="visually-hidden">How we check: </span>We help the student request them early, so you are not waiting on a college office.</dd>
+          </div>
+          <div class="sheet-row">
+            <dt>TB and fingerprints</dt>
+            <dd>Knows both come after your offer</dd>
+            <dd class="check"><span class="visually-hidden">How we check: </span>We explain the steps. We don’t ask for health results or criminal history, so those go only to you.</dd>
+          </div>
+          <div class="sheet-row">
+            <dt>References</dt>
+            <dd>Two ready for your call: a camp director and a college instructor</dd>
+            <dd class="check"><span class="visually-hidden">How we check: </span>The student chooses them and asks them first. You make the calls, so you hear it directly.</dd>
+          </div>
+          <div class="sheet-row">
+            <dt>Days free, 8&nbsp;AM to 3&nbsp;PM</dt>
+            <dd>
+              <ul class="days">
+                <li class="is-free"><abbr title="Monday">Mon</abbr> <span>Free</span></li>
+                <li class="is-free"><abbr title="Tuesday">Tue</abbr> <span>Free</span></li>
+                <li><abbr title="Wednesday">Wed</abbr> <span>Class</span></li>
+                <li class="is-free"><abbr title="Thursday">Thu</abbr> <span>Free</span></li>
+                <li class="is-free"><abbr title="Friday">Fri</abbr> <span>Free</span></li>
+              </ul>
+            </dd>
+            <dd class="check"><span class="visually-hidden">How we check: </span>We go through the student’s class schedule with them, day by day.</dd>
+          </div>
+          <div class="sheet-row">
+            <dt>Experience with kids</dt>
+            <dd>Two summers as a day camp counselor, ages 6 to 10</dd>
+            <dd class="check"><span class="visually-hidden">How we check: </span>We ask about it in our interview. These are the student’s own words, and a reference can confirm them.</dd>
+          </div>
+        </dl>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="questions band" id="questions" data-field="#dfe7f5" aria-labelledby="questions-title">
+  <div class="wrap">
+    <h2 class="part-title" id="questions-title">Questions districts ask</h2>
+    <div class="faq">
+          <details>
+            <summary>Posting on EdJoin is free. Why pay you?</summary>
+            <p>A posting brings applicants. You still have to find out who qualifies and chase the paperwork. We do that part first, and you pay only when an aide starts. Keep posting on EdJoin, and we’ll bring candidates alongside it.</p>
+          </details>
+          <details>
+            <summary>Who runs the background checks?</summary>
+            <p>You do. Your district runs the fingerprint and TB checks after an offer, calls the references and past school employers, and verifies that requirements are met. We don’t run background checks. <a href="/safety/">Read about safety and fair hiring</a>.</p>
+          </details>
+          <details>
+            <summary>What does SchoolLink do before I meet someone?</summary>
+            <p>We interview each student, check their college units or test readiness, line up two references for you to call, and help them request transcripts early. After they start, we check in at 2 weeks and 60 days.</p>
+          </details>
+          <details>
+            <summary>Is this contracting out classified work?</summary>
+            <p>The aide work stays with your own employees. You hire each aide yourself, and we are never their employer. Your lawyer may still want to read our agreement, and that’s fine with us.</p>
+          </details>
+          <details>
+            <summary>Have you placed aides before?</summary>
+            <p>Not yet. SchoolLink is new, and we are looking for our first district.</p>
+          </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot on-blue">
+  <div class="wrap">
+    <a class="logo" href="/"><svg viewBox="0 0 60 70" aria-hidden="true" focusable="false"><path class="logo-legs" d="M18 26v14M42 26v14M16 46l-5 19M44 46l5 19" fill="none" stroke-width="5" stroke-linecap="round"/><rect x="9" y="5" width="42" height="24" rx="6" fill="#ffc93c"/><rect x="7" y="38" width="46" height="10" rx="5" fill="#ffc93c"/></svg> SchoolLink</a>
+    <nav aria-label="Footer">
+      <ul>
+        <li><a href="/">For students</a></li>
+        <li><a href="#request">Tell us about an opening</a></li>
+        <li><a href="/safety/">Safety and fair hiring</a></li>
+        <li><a href="/privacy/">Privacy policy</a></li>
+        <li><a href="/terms/">Terms</a></li>
+      </ul>
+    </nav>
+    <div class="foot-legal">
+      <p class="note">Questions? Email <!--email_off--><a href="mailto:lucas.celga@gmail.com">lucas.celga@gmail.com</a><!--/email_off-->.</p>
+      <p class="note">SchoolLink is a recruiting service, not a school district. We aren’t affiliated with any district, college or job board named on this site.</p>
+      <p class="note">© 2026 SchoolLink</p>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
