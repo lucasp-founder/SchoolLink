@@ -6,7 +6,6 @@ const KEY = 'schoollink-week';
 const ANSWERS = {
   diploma: ['yes', 'no'],
   units: ['met', 'under', 'unsure'],
-  checks: ['yes', 'questions'],
 };
 
 // Riverside Unified posting, December 2026: hourly range at 6 hours a day.
@@ -282,16 +281,15 @@ function verdict(free, isExample) {
   };
 }
 
-function needs({ diploma, units, checks }) {
+function needs({ diploma, units }) {
   const list = [];
   if (diploma === 'no') list.push(['Diploma: needed first', 'Finish your high school diploma or equivalent before you apply for aide jobs.']);
   if (diploma === 'yes') list.push(['Diploma: ready', 'Have a copy or your transcripts to hand.']);
   if (units === 'met') list.push(['College units: you meet the usual rule', 'Your transcripts will show it.']);
   if (units === 'under') list.push(["College units: you would take the district's test", 'SchoolLink helps you practice for it.']);
   if (units === 'unsure') list.push(['College units: check your transcript', "With fewer than 48 units and no AA, you would take the district's test. SchoolLink helps you practice for it."]);
-  if (checks === 'yes') list.push(['Fingerprints and TB test: later', 'Both come after a job offer. The results go to the district, not to SchoolLink.']);
-  if (checks === 'questions') list.push(['Fingerprints and TB test: ask us', 'You can sign up and ask before you do either one. Both come after a job offer, and the results go to the district.']);
-  if (list.length === 0) list.push(['What would you still need?', 'Answer the three quick questions to find out.']);
+  if (list.length === 0) list.push(['What would you still need?', 'Answer the two quick questions to find out.']);
+  list.push(['Fingerprints and TB screening: later', 'The district that hires you handles both after a job offer. Please don\u2019t send SchoolLink any results.']);
   return list;
 }
 
