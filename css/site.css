@@ -37,13 +37,13 @@
 
 .about .wrap{display:grid;gap:clamp(36px,5vw,72px)}
 .about h2{max-width:8ch}
-.about .slot{min-height:clamp(320px,40vw,620px)}
+.about .slot{min-height:clamp(260px,28vw,440px)}
 .about-body{display:grid;gap:22px}
 .founders{display:grid;border-top:3px solid currentColor}
 .founders li{display:grid;gap:4px 24px;padding:22px 0;border-bottom:1px solid currentColor}
 .founders h3{font-size:clamp(28px,3vw,42px)}
 
-.questions .slot{margin-top:28px;min-height:clamp(320px,34vw,520px)}
+.questions .slot{margin-top:28px;min-height:clamp(260px,26vw,400px)}
 .questions .wrap{display:grid;gap:clamp(36px,5vw,72px)}
 .faq h3{margin-bottom:10px}
 .faq+.faq{margin-top:48px}
@@ -55,12 +55,6 @@
 .faq details[open] summary::after{transform:rotate(45deg)}
 .faq summary:hover{text-decoration:underline;text-underline-offset:.2em}
 .faq details p{max-width:62ch;padding:0 44px 22px 0}
-
-.privacy .wrap{display:grid;gap:32px}
-.privacy h2{font-size:clamp(30px,3.4vw,44px)}
-.privacy-body{display:grid;gap:26px}
-.privacy-body div{display:grid;gap:6px}
-.privacy-body p{max-width:66ch}
 
 .foot{background:var(--blue-deep);color:var(--white);padding-block:56px 40px}
 .foot .wrap{display:grid;gap:40px}
@@ -85,8 +79,7 @@
 @media (min-width:1000px){
   .day .wrap{grid-template-columns:minmax(0,37fr) minmax(0,63fr);gap:16px;align-items:center;min-height:100svh;padding-block:76px 20px}
   .day{padding-block:0 5vw}
-  .about .wrap,.questions .wrap,.privacy .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
+  .about .wrap,.questions .wrap{grid-template-columns:minmax(0,5fr) minmax(0,7fr);align-items:start}
   .questions-side{position:sticky;top:104px}
   .day .classroom{max-width:calc((100svh - 320px)*1.333 + 60px);min-width:560px;justify-self:end}
 }
-#request{scroll-margin-top:40px}

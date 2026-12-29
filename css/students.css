@@ -7,7 +7,7 @@
 .students-open{display:grid;gap:24px;margin-bottom:clamp(32px,5vw,64px)}
 .students-open h2{max-width:10ch}
 .students-open .lede{margin-top:24px}
-.students .slot{min-height:clamp(330px,44vw,680px)}
+.students .slot{min-height:clamp(260px,30vw,480px)}
 .students .fit-week,.students .fit-questions{min-width:0;padding:clamp(18px,3vw,40px);border-radius:var(--r-lg);background:var(--white);color:var(--ink)}
 @media (min-width:900px){.students-open{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
 .students .fit{display:grid;gap:20px;grid-template-columns:minmax(0,1fr)}
@@ -93,21 +93,6 @@
 .students .fit-static{display:grid;gap:24px;max-width:820px}
 .students .fit-static dl{display:grid;gap:18px}
 .students .fit-static dt{font:800 22px/1.2 var(--display)}
-
-/* Requirements: one strip, split by who is responsible */
-.students .needs{margin-top:clamp(64px,7vw,96px)}
-.students .needs-strip{display:grid;gap:36px;margin-top:22px}
-.students .needs-strip p{padding:9px 14px;font-weight:650}
-.students .needs-us p{background:var(--yellow);color:var(--ink)}
-.students .needs-district p{background:var(--coral);color:var(--ink)}
-.students .needs-strip ul{display:grid;gap:18px;padding-top:18px}
-.students .needs-strip li{padding-inline:14px;font-size:16px;line-height:1.45}
-.students .needs-strip strong{display:block;margin-bottom:4px;font-size:17px;line-height:1.3}
-@media (min-width:700px){
-  .students .needs-us ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .students .needs-district ul{grid-template-columns:repeat(3,minmax(0,1fr))}
-}
-@media (min-width:1100px){.students .needs-strip{grid-template-columns:2fr 3fr;gap:8px}}
 
 @media (forced-colors:active){
   .students .fit-cell{border:1px solid ButtonBorder}

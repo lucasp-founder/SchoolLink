@@ -1,5 +1,6 @@
-// Request builder: checks the form, then writes a message the reader can copy.
-// Nothing leaves the page. The address comes from <html data-contact-email="">.
+// District request: checks the form, then sends it to /api/request (worker/index.js), which emails it to us.
+// If sending fails, the reader gets the same message to copy or open in their email app,
+// using the address in <html data-contact-email="">.
 
 const KEY = "schoollink-district-request";
 const FIELDS = ["district", "name", "email", "role", "openings", "when", "notes"];
@@ -10,6 +11,8 @@ if (root) setup(root);
 function setup(root) {
   const form = root.querySelector(".request-form");
   const result = root.querySelector(".request-result");
+  const sent = root.querySelector(".request-sent");
+  const send = form.querySelector("[type=submit]");
   const message = root.querySelector(".request-message");
   const where = root.querySelector(".request-where");
   const status = root.querySelector(".request-status");
@@ -27,7 +30,7 @@ function setup(root) {
     FIELDS.forEach((name) => showError(name, errors[name]));
     const firstBad = FIELDS.find((name) => errors[name]);
     if (firstBad) field(firstBad).focus();
-    else showResult(values);
+    else submit(values);
   });
 
   form.addEventListener("input", () => {
@@ -44,14 +47,42 @@ function setup(root) {
     if (action === "copy") copyMessage();
     if (action === "edit") showForm();
     if (action === "reset") {
-      form.reset();
-      FIELDS.forEach((name) => showError(name));
-      message.textContent = "";
-      mail.removeAttribute("href");
-      try { sessionStorage.removeItem(KEY); } catch { /* storage is blocked */ }
+      clearForm();
       showForm();
     }
   });
+
+  async function submit(values) {
+    if (send.disabled) return;
+    send.disabled = true;
+    send.textContent = "Sending";
+    let ok = false;
+    try {
+      const reply = await fetch("/api/request", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ ...values, website: field("website").value }),
+        signal: AbortSignal.timeout?.(15000),
+      });
+      ok = reply.ok && (await reply.json()).ok === true;
+    } catch { /* offline, timed out or not answered: the copy below still works */ }
+    send.disabled = false;
+    send.textContent = "Send";
+    if (!ok) return showResult(values);
+    clearForm();
+    sent.querySelector(".request-reply").textContent = `We’ll reply to ${values.email}.`;
+    form.hidden = true;
+    sent.hidden = false;
+    sent.querySelector("h3").focus();
+  }
+
+  function clearForm() {
+    form.reset();
+    FIELDS.forEach((name) => showError(name));
+    message.textContent = "";
+    mail.removeAttribute("href");
+    try { sessionStorage.removeItem(KEY); } catch { /* storage is blocked */ }
+  }
 
   function readValues() {
     return Object.fromEntries(FIELDS.map((name) => [name, field(name).value.trim().replace(/\p{Cs}/gu, "\uFFFD")]));
@@ -68,6 +99,7 @@ function setup(root) {
 
   function showForm() {
     result.hidden = true;
+    sent.hidden = true;
     form.hidden = false;
     field("district").focus();
   }
@@ -80,7 +112,7 @@ function setup(root) {
     status.textContent = "";
     mail.hidden = !address;
     if (address) {
-      where.textContent = `Email it to ${address}.`;
+      where.textContent = `Your details are still here. Please email them to ${address}.`;
       const to = encodeURIComponent(address).replace("%40", "@");
       const mailBody = encodeURIComponent(body.replace(/\n/g, "\r\n"));
       mail.href = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${mailBody}`;
@@ -95,7 +127,7 @@ function setup(root) {
     }
     form.hidden = true;
     result.hidden = false;
-    result.querySelector("h4").focus();
+    result.querySelector("h3").focus();
   }
 
   async function copyMessage() {
@@ -153,6 +185,6 @@ function compose(v) {
   ];
   if (v.when) lines.push(`Needed: ${v.when}`);
   if (v.notes) lines.push("", "Notes:", v.notes);
-  lines.push("", "Please send the current fee and next steps.", "", v.name, v.email);
+  lines.push("", "Please tell us the next steps.", "", v.name, v.email);
   return lines.join("\n");
 }

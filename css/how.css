@@ -16,7 +16,7 @@
 .how-district .how-who{background:var(--coral);color:var(--ink)}
 .how .slot{display:none}
 
-.how-pin .how-trip{height:560vh}
+.how-pin .how-trip{height:290vh}
 .how-pin .how-stage{position:sticky;top:0;height:100vh;height:100svh;padding-block:72px 0;overflow:clip}
 .how-pin .how .slot{display:block;min-height:0}
 @media (min-width:900px){

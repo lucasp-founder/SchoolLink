@@ -1,9 +1,14 @@
 {
-  // Static site, no Worker code. "npx wrangler deploy" uploads this folder and connects the domain.
+  // The pages are static files. worker/index.js runs only for /api/, to email the district form.
+  // "npx wrangler deploy" uploads both and connects the domain.
   "name": "schoollink",
+  "main": "worker/index.js",
   "compatibility_date": "2026-12-17",
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "schoollink.work", "custom_domain": true }],
-  "assets": { "directory": "./", "not_found_handling": "404-page" }
+  "assets": { "directory": "./", "not_found_handling": "404-page", "run_worker_first": ["/api/*"] },
+  "send_email": [{ "name": "EMAIL", "destination_address": "lucas.celga@gmail.com", "allowed_sender_addresses": ["form@schoollink.work"] }],
+  // at most 5 form posts a minute from one address
+  "ratelimits": [{ "name": "LIMIT", "namespace_id": "4301", "simple": { "limit": 5, "period": 60 } }]
 }

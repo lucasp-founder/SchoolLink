@@ -22,7 +22,7 @@
 
 /* the scroll story */
 @media (scripting:enabled) and (prefers-reduced-motion:no-preference) and (min-height:440px){
-  html:not(.no-world) .hero{height:420vh}
+  html:not(.no-world) .hero{height:300vh}
   html:not(.no-world) .hero-open{position:absolute;inset:0 0 auto}
   html:not(.no-world) .hero-stage{position:sticky;top:0;display:block;height:100vh;height:100lvh;max-width:none;padding:0;margin:0;overflow:clip}
   html:not(.no-world) .hero .slot{position:absolute;inset:80px 0 4vh 36%;height:auto}
